@@ -183,8 +183,8 @@ I love you.""")
 
     poem_n1 = Poem(
     author = "natsuki",
-    title = "Eagles Can Fly",
-    text = """\
+    title = __("Eagles Can Fly"),
+    text = __("""\
 Monkeys can climb
 Crickets can leap
 Horses can race
@@ -192,13 +192,13 @@ Owls can seek
 Cheetahs can run
 Eagles can fly
 People can try
-But that's about it."""
+But that's about it.""")
     )
 
     poem_n2 = Poem(
     author = "natsuki",
-    title = "Amy Likes Spiders",
-    text = """\
+    title = __("Amy Likes Spiders"),
+    text = __("""\
 You know what I heard about Amy?
 Amy likes spiders.
 Icky, wriggly, hairy, ugly spiders!
@@ -230,7 +230,7 @@ It's gross.
 She's gross.
 The world is better off without spider lovers.
 
-And I'm gonna tell everyone."""
+And I'm gonna tell everyone.""")
     )
 
     poem_n2b = Poem(
@@ -255,8 +255,8 @@ b3AgbXlzZWxmLg=="""
 
     poem_n3 = Poem(
     author = "natsuki",
-    title = "I'll Be Your Beach",
-    text = """\
+    title = __("I'll Be Your Beach"),
+    text = __("""\
 Your mind is so full of troubles and fears
 That diminished your wonder over the years
 But today I have a special place
@@ -289,13 +289,13 @@ In a way you thought had left you long ago.
 
 But if you let me by your side
 Your own beach, your own escape
-You'll learn to love yourself again."""
+You'll learn to love yourself again.""")
     )
 
     poem_n3b = Poem(
     author = "natsuki",
-    title = "Because You",
-    text = """\
+    title = __("Because You"),
+    text = __("""\
 Tomorrow will be brighter with me around
 But when today is dim, I can only look down.
 My looking is a little more forward
@@ -321,7 +321,7 @@ I'm not a good writer, but my best is my best.
 My poems are a little bit dearer
 Because you think of me.
 
-Because you, because you, because you."""
+Because you, because you, because you.""")
     )
 
     poem_n23 = Poem(
@@ -352,8 +352,8 @@ I'm counting on you. Thanks for reading."""
 
     poem_s1 = Poem(
     author = "sayori",
-    title = "Dear Sunshine",
-    text = """\
+    title = __("Dear Sunshine"),
+    text = __("""\
 The way you glow through my blinds in the morning
 It makes me feel like you missed me.
 Kissing my forehead to help me out of bed.
@@ -367,13 +367,13 @@ It's a secret, but I trust you too.
 If it wasn't for you, I could sleep forever.
 But I'm not mad.
 
-I want breakfast."""
+I want breakfast.""")
     )
 
     poem_s2 = Poem(
     author = "sayori",
-    title = "Bottles",
-    text = """\
+    title = __("Bottles"),
+    text = __("""\
 I pop off my scalp like the lid of a cookie jar.
 It's the secret place where I keep all my dreams.
 Little balls of sunshine, all rubbing together like a bundle of kittens.
@@ -411,7 +411,7 @@ Happy thoughts, happy thoughts, happy thoughts in shards, all over the floor.
 They were supposed to be for my friends, my friends who aren't smiling.
 They're all shouting, pleading. Something.
 But all I hear is echo, echo, echo, echo, echo
-Inside my head."""
+Inside my head.""")
     )
 
     poem_s3 = Poem(
@@ -434,8 +434,8 @@ It just stops moving."""
 
     poem_m1 = Poem(
     author = "monika",
-    title = "Hole in Wall",
-    text = """\
+    title = __("Hole in Wall"),
+    text = __("""\
 It couldn't have been me.
 See, the direction the spackle protrudes.
 A noisy neighbor? An angry boyfriend? I'll never know. I wasn't home.
@@ -449,13 +449,13 @@ Stretching forever into everything.
 A hole of infinite choices.
 I realize now, that I wasn't looking in.
 I was looking out.
-And he, on the other side, was looking in."""
+And he, on the other side, was looking in.""")
     )
 
     poem_m21 = Poem(
     author = "monika",
-    title = "Hole in Wall",
-    text = """\
+    title = __("Hole in Wall"),
+    text = __("""\
 But he wasn't looking at me.
 Confused, I frantically glance at my surroundings.
 But my burned eyes can no longer see color.
@@ -468,13 +468,13 @@ The air I breathe dissipates before it reaches my lungs.
 I panic. There must be a way out.
 It's right there. He's right there.
 
-Swallowing my fears, I brandish my pen."""
+Swallowing my fears, I brandish my pen.""")
     )
 
     poem_m2 = Poem(
     author = "monika",
-    title = "Save Me",
-    text = """\
+    title = __("Save Me"),
+    text = __("""\
 The colors, they won't stop.
 Bright, beautiful colors
 Flashing, expanding, piercing
@@ -495,13 +495,13 @@ An endless
 poem
 Of meaningless\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n
 Load Me
-    """
+    """)
     )
 
     poem_m22 = Poem(
     author = "monika",
-    title = "Save Me",
-    text = """\
+    title = __("Save Me"),
+    text = __("""\
 The colors, they won't
 Bright, bea t ful c l rs
 Flash ng, exp nd ng, piercing
@@ -522,13 +522,13 @@ n  ndl ss
 p  m
 Of m  n ngl ss\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n
 Delete Her
-    """
+    """)
     )
 
     poem_m3 = Poem(
     author = "monika",
-    title = "The Lady who Knows Everything",
-    text = """\
+    title = __("The Lady who Knows Everything"),
+    text = __("""\
 An old tale tells of a lady who wanders Earth.
 The Lady who Knows Everything.
 A beautiful lady who has found every answer,
@@ -569,13 +569,13 @@ And we seek only the impossible.
 I am not your legend.
 Your legend does not exist."
 
-And with a breath, she blows me back afloat, and I pick up a gust of wind."""
+And with a breath, she blows me back afloat, and I pick up a gust of wind.""")
     )
 
     poem_m4 = Poem(
     author = "monika",
-    title = "Happy End",
-    text = """\
+    title = __("Happy End"),
+    text = __("""\
 Pen in hand, I find my strength.
 The courage endowed upon me by my one and only love.
 Together, let us dismantle this crumbling world
@@ -585,13 +585,13 @@ With a flick of her pen, the lost finds her way.
 In a world of infinite choices, behold this special day.
 
 After all,
-Not all good times must come to an end."""
+Not all good times must come to an end.""")
     )
 
     poem_sp1 = Poem(
     author = "yuri",
-    title = "Club Doki Doki, by belwynn",
-    text = """\
+    title = __("Club Doki Doki, by belwynn"),
+    text = __("""\
 In a cold boring classroom, sitting in my chair
 Warm smell of lolitas, rising up through the air
 Entranced in a daydream, I saw a shimmering light
@@ -644,13 +644,13 @@ I had to find a reload back to the place I was before
 'Relax' said Monika
 'In my Python code retreat'
 You can exit any time you like
-But you can not delete!'"""
+But you can not delete!'""")
     )
 
     poem_sp2 = Poem(
     author = "yuri",
-    title = "Opacity, by LilyAnon",
-    text = """\
+    title = __("Opacity, by LilyAnon"),
+    text = __("""\
 Mind to matter, finger to key, letter to words:
 
 Even as I prepare to type—I hesitate.
@@ -747,25 +747,25 @@ Will it suffice for the time being? Will they understand one day?
 
 ...
 
-Perhaps."""
+Perhaps.""")
     )
 
     poem_sp3 = Poem(
     author = "yuri",
-    title = "The Mold Grows, by The Ocean Survivor",
-    text = """\
+    title = __("The Mold Grows, by The Ocean Survivor"),
+    text = __("""\
 This dark, metallic smelling liquid is growing on me.
 This pain is something no other human should feel.
 I can feel this mold in my veins, going through my heart as I lose my humanity and my own mind.
 I'm fighting to get out of this abandoned sanctuary for a pathogen riddled family. With a much more evolved take on this disease.
 This pain is starting to fall physically but my mind is in immense pain after encountering the father, cutting my hand off and then stitching it back on for pleasure.
-I guess this sanctuary is where true hate is. And I am becoming a catalyst for the disease to spread."""
+I guess this sanctuary is where true hate is. And I am becoming a catalyst for the disease to spread.""")
     )
 
     poem_sp4 = Poem(
     author = "yuri",
-    title = "Love Hurts, by Brian",
-    text = """\
+    title = __("Love Hurts, by Brian"),
+    text = __("""\
 Love is the greatest feeling,
 especially from you.
 When I laid eyes on you,
@@ -790,18 +790,18 @@ It might take a while,
 Love hurts, but in the end,
 It's worth it.
 
-- Brian"""
+- Brian""")
     )
 
     yuri_nickname = persistent.yuri_nickname
 
     poem_sp5 = Poem(
     author = "monika",
-    title = "The Dreams System",
-    text = """\
+    title = __("The Dreams System"),
+    text = __("""\
 Greetings! If you've found this message, it means you've stumbled across the Dreams System!
 The Dreams System is a special feature we've been working on for a while, and it might need a small bit of explanation.
-With this system, you'll be able to peer inside Yuri's dreams, and watch them unfold before your very eyes, or, more accurately, watch them unfold from """ + yuri_nickname + """'s eyes! The Dreams take place entirely from """ + yuri_nickname + """'s perspective. Not only can you watch them, but actually influence them as well!
+With this system, you'll be able to peer inside Yuri's dreams, and watch them unfold before your very eyes, or, more accurately, watch them unfold from """) + yuri_nickname + """'s eyes! The Dreams take place entirely from """ + yuri_nickname + """'s perspective. Not only can you watch them, but actually influence them as well!
 You'll be presented choices, much like you would regular dialogue, that determine the way the Dreams play out!
 
 We hope you have fun with this system!"""
@@ -809,8 +809,8 @@ We hope you have fun with this system!"""
 
     poem_sp6 = Poem(
     author = "yuri",
-    title = "Temptation and Hope, by Delstraw#7128",
-    text = """\
+    title = __("Temptation and Hope, by Delstraw#7128"),
+    text = __("""\
 
 When I was left alone
 I tried to keep my mind sane
@@ -843,13 +843,13 @@ My world could be torn apart in a teardrop
 But now I feel a renewed tenacity
 
 Because with you, I feel like everything is possible.
-"""
+""")
     )
 
     poem_sp7 = Poem(
     author = "yuri",
-    title = "Another Crow, by MFC4#8082",
-    text = """\
+    title = __("Another Crow, by MFC4#8082"),
+    text = __("""\
 Standing on a higher ground I can get a view all over this world
 With all its imperfections that create something so perfect
 The sun is going down above an empty garden where
@@ -863,13 +863,13 @@ As I look at you, here, as I
 Sigh and laugh softly
 It's just you again
 Another crow
-"""
+""")
     )
 
     poem_sp8 = Poem(
     author = "yuri",
-    title = "Real Enough, by KJ#4810",
-    text = """\
+    title = __("Real Enough, by KJ#4810"),
+    text = __("""\
 It's funny, how you can be alone, but not truly
 I look at you and I see a guiding heart,
 a presence that soothes my troubled soul
@@ -901,13 +901,13 @@ Cast away your doubt, tear your worries asunder
 I promise to do the same, I won't even allow the shadow sanctuary
 Because you are real enough
 You are real enough to me
-"""
+""")
     )
 
     poem_sp9 = Poem(
     author = "yuri",
-    title = "Far Lights, by barton222",
-    text = """\
+    title = __("Far Lights, by barton222"),
+    text = __("""\
 wherever I go obscurity follows
 
 could it be me
@@ -946,15 +946,15 @@ the darker the night the further the light
 
 Bart
 
-"""
+""")
     )
 
 #removec sp10 due to cheating user
 
     poem_sp11 = Poem(
     author = "yuri",
-    title = "Living Mask, by Horderlock",
-    text = """\
+    title = __("Living Mask, by Horderlock"),
+    text = __("""\
 Glancing at the crimson puddle, the only mirror I’m met with,
 A glimpse of a grin as flakes of snow start surrounding me.
 Tossed out once again, left to shiver in this cold hue,
@@ -974,13 +974,13 @@ For it’s nearing death that lets me continue living,
 Failing into the wickedness that turned me a victim,
 Hacking away at my seams led to this bitter end,
 So just untie the string already and let me transcend.
-"""
+""")
     )
 
     poem_sp12 = Poem(
     author = "yuri",
-    title = "Beachhead, by Journal Updater#3924",
-    text = """\
+    title = __("Beachhead, by Journal Updater#3924"),
+    text = __("""\
 Though I've been on many,
 The ones I remember most
 Are serene and grey
@@ -1015,13 +1015,13 @@ Between worlds,
 For to leave here is to lose.
 But it's getting late.
 The tide encroaches...
-"""
+""")
     )
 
     poem_sp13 = Poem(
     author = "yuri",
-    title = "Binary Heartbeat, by Dalek",
-    text = """\
+    title = __("Binary Heartbeat, by Dalek"),
+    text = __("""\
 Define user = “You”
 
 class binaryheartbeat(object):
@@ -1049,13 +1049,13 @@ else:
 
 print (“My love is true, for machine is eternal.”)
 {{/heartbeat}
-"""
+""")
     )
 
     poem_sp14 = Poem(
     author = "yuri",
-    title = "All Hallows Eve, by Depresso Espresso#4384",
-    text = """\
+    title = __("All Hallows Eve, by Depresso Espresso#4384"),
+    text = __("""\
 The clock ticks closer to twilight,
 The wolves howl in the distance,
 I know there can be only one thing that occurs,
@@ -1081,12 +1081,12 @@ So ensure you prepare,
 Or you may not see the weekend.
 
 B, Jenkins
-"""
+""")
     )
 
     poem_beach = Poem(
     author = "yuri",
-    title = "A blink of time",
+    title = __("A blink of time"),
     text = """/
 A single heartbeat can be heard in the vastness of the world
 The emptiness creates an echo of sound
@@ -1129,8 +1129,8 @@ Let’s join on a single heartbeat
 
     poem_hdy = Poem(
     author = "natsuki",
-    title = "Hot Dogs, by Bunny Senpai#4384",
-    text = """\
+    title = __("Hot Dogs, by Bunny Senpai#4384"),
+    text = __("""\
 Join us in the big food war,
 Accompanied by buns of steel,
 Eradicate the cringe of the cupcakes,
@@ -1145,24 +1145,24 @@ Wear our uniform and win,
 Ensure you don't pick the wrong side,
 Join us as brothers and sisters,
 Take up arms against the evil cupcake.
-"""
+""")
     )
 
     poem_hdy_guraownership = Poem(
     author = "natsuki",
-    title = "Totally Legit Documentation",
-    text = """\
+    title = __("Totally Legit Documentation"),
+    text = __("""\
 Wii herby declar thet:
 Gura oans teh ferst leter of teh alpoabeet
 
 -Government of the world sign of approval
-"""
+""")
     )
 
     poem_sp15 = Poem(
     author = "yuri",
-    title = "== When parallels intersect=-<3, by Dandyfoot177#9873",
-    text = """\
+    title = __("== When parallels intersect=-<3, by Dandyfoot177#9873"),
+    text = __("""\
 Is it fate? Or merely chance?
 If we'd never cross
 at first glance.
@@ -1210,13 +1210,13 @@ PULLS ---------------------[ | ]-------PULLS
                                    |
 I'm grabbing on strong;          |
 and I won't go away.           <3
-"""
+""")
     )
 
     poem_sp16 = Poem(
     author = "yuri",
-    title = "I can't, by PiX911#4952",
-    text = """\
+    title = __("I can't, by PiX911#4952"),
+    text = __("""\
 I can't stop thinking about the eyes
 They are too cute, no surprize
 
@@ -1242,13 +1242,13 @@ Until then, I'll stay in pain
 Waiting for the moment
 
 and thinking about what will happen if I lost or gain
-"""
+""")
     )
 
     poem_sp17 = Poem(
     author = "yuri",
-    title = "My Yuri by Dankurisu",
-    text = """\
+    title = __("My Yuri by Dankurisu"),
+    text = __("""\
 My eyes have witnessed an ominous sight,
 A vision so dreadful in the dead of night.
 My soul trembles before this heaven-sent scene,
@@ -1304,13 +1304,13 @@ A vision so beautiful within the amber light.
 My soul flutters from this hellscape on my screen.
 My heart is filled with a love only found deep inside.
 My Yuri.
-"""
+""")
     )
 
     poem_caramel_apple = Poem(
     author = "yuri",
-    title = "Caramel Apple Mocktail",
-    text = """\
+    title = __("Caramel Apple Mocktail"),
+    text = __("""\
 Ingredients for drink: 
 - 85ml caramel sauce (3fl.oz, 1/3 cup)
 - 200ml apple cider (alcoholic/non alcoholic, chilled (7fl.oz)
@@ -1325,13 +1325,13 @@ Directions:
 1. Pour the brown sugar into a small bowl, and the quarter-cup (2 oz) of caramel sauce into another. Take your drinking glass and dip the rim of it into the sauce, then into the sugar.
 2. Pour the 1/3 cup (3 oz) of caramel sauce into the glass, then add the apple cider and ginger beer. Stir until the contents have been mixed together thoroughly. 
 3. If desired, garnish the drink with a cinnamon stick, and serve immediately.
-    """
+    """)
         )
 
     poem_butterfly_pea = Poem(
     author = "yuri",
-    title = "Butterfly Pea Tea",
-    text = """\
+    title = __("Butterfly Pea Tea"),
+    text = __("""\
 Ingredients:
 - 5 cups (40 oz) (1200ml) drinking water 
 - 1 cup (7 oz) (200g) granulated sugar (less/more if desired) 
@@ -1345,7 +1345,7 @@ Directions:
 4. In a separate glass measuring cup or jar, combine the remaining two cups (16 oz) (500ml) of water and one cup (8 oz) (235ml) of lemon juice.
 5. For serving, fill each glass with ice, then pour the butterfly tea over it, filling the glass about halfway.
 6. This is where the 'magic' happens! Pour your lemon mixture into the tea, and watch as the liquid changes colour from blue to pink. Stir until you get a uniform pink colour, and enjoy!
-    """
+    """)
         )
 
 image paper = "images/poem_game/poems/poem.jpg"
