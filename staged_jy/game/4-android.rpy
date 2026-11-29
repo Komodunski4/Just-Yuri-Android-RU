@@ -174,8 +174,9 @@ screen jy_karma_hud():
         zorder 110
         $ _k_lvl, _k_pts, _s_lvl, _s_pts, _love = jy_get_hud_stats()
         frame:
-            xpos 14
+            xpos 1266
             ypos 706
+            xanchor 1.0
             yanchor 1.0
             padding (10, 7)
             background "#1A0D28CC"
