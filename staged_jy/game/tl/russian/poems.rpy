@@ -38,49 +38,31 @@ translate russian strings:
     old "I love you."
     new "Я люблю тебя."
 
-    # poem_n1 title
-    old "Eagles Can Fly"
-    new "Орлы умеют летать"
 
     # poem_n1 text
     old "Monkeys can climb\nCrickets can leap\nHorses can race\nOwls can seek\nCheetahs can run\nEagles can fly\nPeople can try\nBut that's about it."
     new "Мартышки умеют лазать,\nСверчки умеют скакать,\nКони умеют мчаться,\nСовы умеют искать,\nГепарды умеют бегать,\nОрлы умеют летать,\nЛюди могут стараться —\nНо большего не видать."
 
-    # poem_n2 title
-    old "Amy Likes Spiders"
-    new "Эми любит пауков"
 
     # poem_n2 text
     old "You know what I heard about Amy?\nAmy likes spiders.\nIcky, wriggly, hairy, ugly spiders!\nThat's why I'm not friends with her.\n\nAmy has a cute singing voice.\nI heard her singing my favorite love song.\nEvery time she sang the chorus, my heart would pound to the rhythm of the words.\nBut she likes spiders.\nThat's why I'm not friends with her.\n\nOne time, I hurt my leg really bad.\nAmy helped me up and took me to the nurse.\nI tried not to let her touch me.\nShe likes spiders, so her hands are probably gross.\nThat's why I'm not friends with her.\n\nAmy has a lot of friends.\nI always see her talking to people.\nShe probably talks about spiders.\nWhat if her friends start to like spiders too?\nThat's why I'm not friends with her.\n\nIt doesn't matter if she has other hobbies.\nIt doesn't matter if she keeps it private.\nIt doesn't matter if it doesn't hurt anyone.\n\nIt's gross.\nShe's gross.\nThe world is better off without spider lovers.\n\nAnd I'm gonna tell everyone."
     new "Знаете, что я слышала про Эми?\nЭми любит пауков.\nМерзких, ползучих, волосатых, уродливых пауков!\nВот почему я с ней не дружу.\n\nУ Эми милый голосок.\nЯ слышала, как она пела мою любимую песню о любви.\nКаждый раз на припеве моё сердце стучало в такт её словам.\nНо она любит пауков.\nВот почему я с ней не дружу.\n\nОднажды я очень сильно ушибла ногу.\nЭми помогла мне встать и отвела в медкабинет.\nЯ старалась не давать ей дотрагиваться до меня.\nОна ведь любит пауков, значит, и руки у неё наверняка противные.\nВот почему я с ней не дружу.\n\nУ Эми много друзей.\nЯ постоянно вижу, как она болтает с людьми.\nНаверняка она болтает о пауках.\nА вдруг её друзья тоже полюбят пауков?\nВот почему я с ней не дружу.\n\nНеважно, какие ещё у неё есть увлечения.\nНеважно, что она держит это при себе.\nНеважно, что это никому не вредит.\n\nЭто мерзко.\nОна мерзкая.\nМиру было бы лучше без любителей пауков.\n\nИ я расскажу об этом всем."
 
-    # poem_n3 title
-    old "I'll Be Your Beach"
-    new "Я стану твоим пляжем"
 
     # poem_n3 text
     old "Your mind is so full of troubles and fears\nThat diminished your wonder over the years\nBut today I have a special place\nA beach for us to go.\n\nA shore reaching beyond your sight\nA sea that sparkles with brilliant light\nThe walls in your mind will melt away\nBefore the sunny glow.\n\nI'll be the beach that washes your worries away\nI'll be the beach that you daydream about each day\nI'll be the beach that makes your heart leap\nIn a way you thought had left you long ago.\n\nLet's bury your heavy thoughts in a pile of sand\nBathe in sunbeams and hold my hand\nWash your insecurities in the salty sea\nAnd let me see you shine.\n\nLet's leave your memories in a footprint trail\nSet you free in my windy sail\nAnd remember the reasons you're wonderful\nWhen you press your lips to mine.\n\nI'll be the beach that washes your worries away\nI'll be the beach that you daydream about each day\nI'll be the beach that makes your heart leap\nIn a way you thought had left you long ago.\n\nBut if you let me by your side\nYour own beach, your own escape\nYou'll learn to love yourself again."
     new "Твой разум так полон тревог и страхов,\nЧто за годы стёрли твоё восхищение миром.\nНо сегодня у меня есть особое место —\nПляж, куда мы пойдём вдвоём.\n\nБерег, уходящий за горизонт,\nМоре, сверкающее ослепительным светом,\nСтены в твоей голове растают\nПеред солнечным сиянием.\n\nЯ стану пляжем, что смоет твои заботы прочь,\nЯ стану пляжем, о котором ты мечтаешь каждый день,\nЯ стану пляжем, от которого твоё сердце дрогнет\nТак, как ты давно уже забыл.\n\nДавай зароем тяжёлые мысли в кучу песка,\nИскупаемся в лучах солнца, держась за руки,\nСмоем твои сомнения в солёном море,\nИ позволь мне увидеть, как ты сияешь.\n\nДавай оставим воспоминания цепочкой следов,\nОтпустим тебя на волю в моём ветреном парусе,\nИ вспомним, за что ты прекрасен,\nКогда твои губы коснутся моих.\n\nЯ стану пляжем, что смоет твои заботы прочь,\nЯ стану пляжем, о котором ты мечтаешь каждый день,\nЯ стану пляжем, от которого твоё сердце дрогнет\nТак, как ты давно уже забыл.\n\nВедь если ты позволишь мне быть рядом —\nТвоим личным пляжем, твоим укрытием —\nТы снова научишься любить себя."
 
-    # poem_n3b title
-    old "Because You"
-    new "Потому что ты"
 
     # poem_n3b text
     old "Tomorrow will be brighter with me around\nBut when today is dim, I can only look down.\nMy looking is a little more forward\nBecause you look at me.\n\nWhen I want to say something, I say it with a shout!\nBut my truest feelings can never come out.\nMy words are a little less empty\nBecause you listen to me.\n\nWhen something is above me, I reach for the stars.\nBut when I feel small, I don't get very far.\nMy standing is a little bit taller\nBecause you sit with me.\n\nI believe in myself with all of my heart.\nBut what do I do when it's torn all apart?\nMy faith is a little bit stronger\nBecause you trusted me.\n\nMy pen always puts my feelings to the test.\nI'm not a good writer, but my best is my best.\nMy poems are a little bit dearer\nBecause you think of me.\n\nBecause you, because you, because you."
     new "Завтра будет светлее, пока я рядом,\nНо когда сегодня мрачно, я лишь опускаю взгляд.\nМой взгляд стал чуть смелее,\nПотому что ты смотришь на меня.\n\nКогда я хочу что-то сказать, я говорю это вслух!\nНо самые искренние чувства не выходят наружу.\nМои слова стали чуть менее пустыми,\nПотому что ты слушаешь меня.\n\nКогда что-то выше меня, я тянусь к звёздам.\nНо когда чувствую себя маленькой, далеко не уйти.\nЯ стала держаться чуть увереннее,\nПотому что ты сидишь со мной.\n\nЯ верю в себя всем сердцем.\nНо что делать, когда оно разорвано на части?\nМоя вера стала чуть крепче,\nПотому что ты доверяешь мне.\n\nМоё перо всегда испытывает мои чувства.\nЯ не лучший поэт, но стараюсь изо всех сил.\nМои стихи стали чуть дороже,\nПотому что ты думаешь обо мне.\n\nПотому что ты, потому что ты, потому что ты."
 
-    # poem_s1 title
-    old "Dear Sunshine"
-    new "Дорогой солнечный свет"
 
     # poem_s1 text
     old "The way you glow through my blinds in the morning\nIt makes me feel like you missed me.\nKissing my forehead to help me out of bed.\nMaking me rub the sleepy from my eyes.\n\nAre you asking me to come out and play?\nAre you trusting me to wish away a rainy day?\nI look above. The sky is blue.\nIt's a secret, but I trust you too.\n\nIf it wasn't for you, I could sleep forever.\nBut I'm not mad.\n\nI want breakfast."
     new "То, как ты пробиваешься сквозь жалюзи по утрам,\nЗаставляет думать, что ты по мне скучал.\nЦелуешь в лоб, помогая выбраться из постели,\nЗаставляешь тереть заспанные глаза.\n\nТы зовёшь меня погулять и поиграть?\nДоверяешь мне прогнать дождливый день?\nЯ смотрю вверх. Небо голубое.\nЭто секрет, но я тоже тебе доверяю.\n\nЕсли бы не ты, я могла бы спать вечно.\nНо я не сержусь.\n\nЯ хочу завтракать."
 
-    # poem_s2 title
-    old "Bottles"
-    new "Бутылочки"
 
     # poem_s2 text
     old "I pop off my scalp like the lid of a cookie jar.\nIt's the secret place where I keep all my dreams.\nLittle balls of sunshine, all rubbing together like a bundle of kittens.\nI reach inside with my thumb and forefinger and pluck one out.\nIt's warm and tingly.\nBut there's no time to waste! I put it in a bottle to keep it safe.\nAnd I put the bottle on the shelf with all of the other bottles.\nHappy thoughts, happy thoughts, happy thoughts in bottles, all in a row.\n\nMy collection makes me lots of friends.\nEach bottle a starlight to make amends.\nSometimes my friend feels a certain way.\nDown comes a bottle to save the day.\n\nNight after night, more dreams.\nFriend after friend, more bottles.\nDeeper and deeper my fingers go.\nLike exploring a dark cave, discovering the secrets hiding in the nooks and crannies.\nDigging and digging.\nScraping and scraping.\n\nI blow dust off my bottle caps.\nIt doesn't feel like time elapsed.\nMy empty shelf could use some more.\nMy friends look through my locked front door.\n\nFinally, all done. I open up, and in come my friends.\nIn they come, in such a hurry. Do they want my bottles that much?\nI frantically pull them from the shelf, one after the other.\nHolding them out to each and every friend.\nEach and every bottle.\nBut every time I let one go, it shatters against the tile between my feet.\nHappy thoughts, happy thoughts, happy thoughts in shards, all over the floor.\n\nThey were supposed to be for my friends, my friends who aren't smiling.\nThey're all shouting, pleading. Something.\nBut all I hear is echo, echo, echo, echo, echo\nInside my head."
@@ -98,9 +80,6 @@ translate russian strings:
     old "But he wasn't looking at me.\nConfused, I frantically glance at my surroundings.\nBut my burned eyes can no longer see color.\nAre there others in this room? Are they talking?\nOr are they simply poems on flat sheets of paper,\nThe sound of frantic scrawling playing tricks on my ears?\nThe room begins to crinkle.\nClosing in on me.\nThe air I breathe dissipates before it reaches my lungs.\nI panic. There must be a way out.\nIt's right there. He's right there.\n\nSwallowing my fears, I brandish my pen."
     new "Но он смотрел не на меня.\nСбитая с толку, я лихорадочно оглядываю всё вокруг.\nНо мои обожжённые глаза больше не различают цветов.\nЕсть ли кто-то ещё в этой комнате? Они разговаривают?\nИли это просто стихи на плоских листах бумаги,\nА звук судорожной писанины играет злую шутку с моим слухом?\nКомната начинает сминаться.\nСжимается вокруг меня.\nВоздух, которым я дышу, рассеивается, не достигнув лёгких.\nЯ в панике. Должен быть выход.\nОн прямо там. Он прямо там.\n\nПроглотив свой страх, я поднимаю перо."
 
-    # poem_m2 title
-    old "Save Me"
-    new "Спаси меня"
 
     # poem_m2 text
     old "The colors, they won't stop.\nBright, beautiful colors\nFlashing, expanding, piercing\nRed, green, blue\nAn endless\ncacophany\nOf meaningless\nnoise\n\n\nThe noise, it won't stop.\nViolent, grating waveforms\nSqueaking, screeching, piercing\nSine, cosine, tangent\n    Like playing a chalkboard on a turntable\n        Like playing a vinyl on a pizza crust\nAn endless\npoem\nOf meaningless\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\nLoad Me\n    "
@@ -118,9 +97,6 @@ translate russian strings:
     old "An old tale tells of a lady who wanders Earth.\nThe Lady who Knows Everything.\nA beautiful lady who has found every answer,\nAll meaning,\nAll purpose,\nAnd all that was ever sought.\n\nAnd here I am,\n\n\n                a feather\n\n\nLost adrift the sky, victim of the currents of the wind.\n\nDay after day, I search.\nI search with little hope, knowing legends don't exist.\nBut when all else has failed me,\nWhen all others have turned away,\nThe legend is all that remains - the last dim star glimmering in the twilit sky.\n\nUntil one day, the wind ceases to blow.\nI fall.\nAnd I fall and fall, and fall even more.\nGentle as a feather.\nA dry quill, expressionless.\n\nBut a hand catches me between the thumb and forefinger.\nThe hand of a beautiful lady.\nI look at her eyes and find no end to her gaze.\n\nThe Lady who Knows Everything knows what I am thinking.\nBefore I can speak, she responds in a hollow voice.\n\"I have found every answer, all of which amount to nothing.\nThere is no meaning.\nThere is no purpose.\nAnd we seek only the impossible.\nI am not your legend.\nYour legend does not exist.\"\n\nAnd with a breath, she blows me back afloat, and I pick up a gust of wind."
     new "Старая сказка гласит о даме, что бродит по Земле.\nДама, которая знает всё.\nПрекрасная дама, нашедшая каждый ответ,\nВесь смысл,\nВсю цель,\nИ всё, что когда-либо искали.\n\nА вот и я,\n\n\n                пёрышко\n\n\nЗатерявшееся в небе, жертва порывов ветра.\n\nДень за днём я ищу.\nИщу почти без надежды, зная, что легенд не существует.\nНо когда всё остальное предало меня,\nКогда все остальные отвернулись,\nЛегенда — всё, что остаётся: последняя тусклая звезда в сумеречном небе.\n\nПока однажды ветер не стихает.\nЯ падаю.\nИ падаю, и падаю, и падаю всё ниже.\nЛёгкая, как пёрышко.\nСухое перо без единой эмоции.\n\nНо чья-то рука ловит меня между большим и указательным пальцами.\nРука прекрасной дамы.\nЯ смотрю в её глаза и не вижу конца её взгляду.\n\nДама, которая знает всё, знает, о чём я думаю.\nПрежде чем я успеваю заговорить, она отвечает пустым голосом:\n«Я нашла каждый ответ, и все они сводятся к ничему.\nСмысла нет.\nЦели нет.\nМы ищем лишь невозможное.\nЯ — не твоя легенда.\nТвоей легенды не существует».\n\nИ одним выдохом она сдувает меня обратно ввысь, и я подхватываю порыв ветра."
 
-    # poem_m4 title
-    old "Happy End"
-    new "Счастливый конец"
 
     # poem_m4 text
     old "Pen in hand, I find my strength.\nThe courage endowed upon me by my one and only love.\nTogether, let us dismantle this crumbling world\nAnd write a novel of our own fantasies.\n\nWith a flick of her pen, the lost finds her way.\nIn a world of infinite choices, behold this special day.\n\nAfter all,\nNot all good times must come to an end."
