@@ -186,12 +186,12 @@ screen jy_karma_hud():
                     text ("♥" if _love else "♡") size 16 color ("#FF7AC6" if _love else "#B8A6D9") font "DejaVuSans.ttf" yalign 0.5
                     text ("Карма %d/5" % _k_lvl) size 15 color "#F3E8FF" font "DejaVuSans.ttf" yalign 0.5
                     text ("(%d)" % _k_pts) size 13 color "#C4B5FD" font "DejaVuSans.ttf" yalign 0.5
-                bar:
-                    value _k_lvl
-                    range 5
+                fixed:
                     xysize (180, 8)
-                    left_bar Solid("#A855F7")
-                    right_bar Solid("#3B1D5E")
+                    add "#3B1D5E"
+                    frame:
+                        xysize (int(180 * _k_lvl / 5), 8)
+                        background "#A855F7"
                 text ("Рассудок: %d/5 (%d)" % (_s_lvl, _s_pts)) size 13 color "#D8B4FE" font "DejaVuSans.ttf"
 
 screen jy_port_menu():
