@@ -1,0 +1,73 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    compileSdk 35
+    namespace "com.justyuri.androidport"
+
+    defaultConfig {
+        applicationId "com.justyuri.androidport"
+        minSdk 21
+        targetSdk 35
+        versionCode 110403
+        versionName "1.10.4-ru-v3"
+
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a", "x86_64"
+        }
+    }
+
+    signingConfigs {
+        release {
+            def ksFile = file("${System.getProperty('user.home')}/.android/mas_release.jks")
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword System.getenv("MAS_KEYSTORE_PASS") ?: "masrelease2026"
+                keyAlias System.getenv("MAS_KEY_ALIAS") ?: "mas_ru_release"
+                keyPassword System.getenv("MAS_KEY_PASS") ?: "masrelease2026"
+            }
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            excludes += [ "**/x86/*.so" ]
+        }
+    }
+
+    androidResources {
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        noCompress += [
+            'ogv', 'avi', 'mpg', 'webm', 'mkv', 'mp4',
+            'wav', 'ogg', 'mp3', 'mp2', 'opus', 'flac',
+            'png', 'jpg', 'jpeg', 'webp',
+            'ttf', 'otf', 'rpa', 'rpyc', 'rpymc', 'rpyb',
+            'zip', 'pem', 'bin'
+        ]
+    }
+}
+
+dependencies {
+    implementation project(':renpyandroid')
+    implementation "androidx.work:work-runtime:2.9.0"
+    implementation 'com.google.android.material:material:1.13.0'
+}
