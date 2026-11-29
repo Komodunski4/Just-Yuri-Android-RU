@@ -1,4 +1,4 @@
-﻿
+
 
 translate russian strings:
 
@@ -238,4 +238,11 @@ translate russian strings:
 
     old "Авто-бэкап в Documents: Выкл"
     new "Авто-бэкап в Documents: Выкл"
+
+    old "Game Time Cycle: "
+    new "Игровой цикл времени: "
+
+    old "Language"
+    new "Язык"
+
 

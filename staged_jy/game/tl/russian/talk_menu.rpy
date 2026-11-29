@@ -1,4 +1,4 @@
-﻿
+
 
 # game/talk_menu.rpy:170
 translate russian games_menu_e561696a:
@@ -89,4 +89,17 @@ translate russian strings:
     # game/talk_menu.rpy:211
     old "Talk"
     new "Поговорить"
+
+    old "Dates"
+    new "Свидания"
+
+    old "Games"
+    new "Игры"
+
+    old "Wake up"
+    new "Разбудить"
+
+    old "Change back to Yuri"
+    new "Вернуть Юри"
+
 

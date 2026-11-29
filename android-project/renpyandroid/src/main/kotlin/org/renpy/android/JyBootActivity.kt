@@ -34,7 +34,7 @@ import java.util.zip.ZipInputStream
 class JyBootActivity : BaseActivity() {
 
     companion object {
-        const val JY_BUNDLE_VERSION = "1.10.4-ru-v9"
+        const val JY_BUNDLE_VERSION = "1.10.4-ru-v10"
         private const val BUNDLE_STAMP_FILE = ".jy_bundle_version"
         private val REQUIRED_DDLC_RPAS = listOf("audio.rpa", "images.rpa", "fonts.rpa")
     }

@@ -68,7 +68,7 @@ init -900 python:
         jy_apply_ru_fonts()
         renpy.restart_interaction()
 
-init 1200 python:
+init -998 python:
     config.default_language = "russian"
     if persistent.language is None or persistent.language == "":
         persistent.language = "russian"
@@ -76,4 +76,6 @@ init 1200 python:
         renpy.game.preferences.language = "russian"
     elif persistent.language == "english":
         renpy.game.preferences.language = None
+
+init 1200 python:
     jy_apply_ru_fonts()
