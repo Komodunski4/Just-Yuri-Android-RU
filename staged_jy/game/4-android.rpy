@@ -213,7 +213,7 @@ screen jy_port_menu():
 
             hbox:
                 xfill True
-                text "Меню порта — Just Yuri [RU]" size 26 color "#F5E8FF" font "DejaVuSans.ttf" yalign 0.5
+                text "Меню порта — Just Yuri [[RU]" size 26 color "#F5E8FF" font "DejaVuSans.ttf" yalign 0.5
                 textbutton "✕ Закрыть":
                     align (1.0, 0.5)
                     background "#3D2060"
