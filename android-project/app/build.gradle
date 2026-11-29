@@ -10,8 +10,8 @@ android {
         applicationId "com.justyuri.androidport"
         minSdk 21
         targetSdk 35
-        versionCode 110408
-        versionName "1.10.4-ru-v8"
+        versionCode 110409
+        versionName "1.10.4-ru-v9"
 
         ndk {
             abiFilters "armeabi-v7a", "arm64-v8a", "x86_64"

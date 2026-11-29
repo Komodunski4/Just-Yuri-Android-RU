@@ -1,4 +1,4 @@
-﻿
+
 
 translate russian strings:
 
@@ -139,8 +139,8 @@ translate russian strings:
     new "Система снов"
 
     # poem_sp5 text
-    old "Greetings! If you've found this message, it means you've stumbled across the Dreams System!\nThe Dreams System is a special feature we've been working on for a while, and it might need a small bit of explanation.\nWith this system, you'll be able to peer inside Yuri's dreams, and watch them unfold before your very eyes, or, more accurately, watch them unfold from "
-    new "Привет! Если ты нашёл это сообщение, значит, ты наткнулся на Систему снов!\nСистема снов — особая функция, над которой мы работали долгое время, и ей может потребоваться небольшое пояснение.\nС помощью этой системы ты сможешь заглянуть в сны Юри и увидеть, как они разворачиваются прямо у тебя на глазах — или, точнее, наблюдать за ними со стороны "
+    old "Greetings! If you've found this message, it means you've stumbled across the Dreams System!\nThe Dreams System is a special feature we've been working on for a while, and it might need a small bit of explanation.\nWith this system, you'll be able to peer inside Yuri's dreams, and watch them unfold before your very eyes, or, more accurately, watch them unfold from Yuri's eyes! The Dreams take place entirely from Yuri's perspective. Not only can you watch them, but actually influence them as well!\nYou'll be presented choices, much like you would regular dialogue, that determine the way the Dreams play out!\n\nWe hope you have fun with this system!"
+    new "Привет! Если ты нашёл это сообщение, значит, ты наткнулся на Систему снов!\nСистема снов — особая функция, над которой мы работали долгое время, и ей может потребоваться небольшое пояснение.\nС помощью этой системы ты сможешь заглянуть в сны Юри и увидеть, как они разворачиваются прямо у тебя на глазах — или, точнее, глазами самой Юри! Сны происходят полностью от лица Юри. Ты можешь не только наблюдать за ними, но и влиять на них!\nПеред тобой будут появляться выборы, прямо как в обычных диалогах, которые определят, как именно развернутся сны!\n\nНадеемся, тебе понравится эта система!"
 
     # poem_sp6 title
     old "Temptation and Hope, by Delstraw#7128"

@@ -801,10 +801,10 @@ It's worth it.
     text = __("""\
 Greetings! If you've found this message, it means you've stumbled across the Dreams System!
 The Dreams System is a special feature we've been working on for a while, and it might need a small bit of explanation.
-With this system, you'll be able to peer inside Yuri's dreams, and watch them unfold before your very eyes, or, more accurately, watch them unfold from """) + yuri_nickname + """'s eyes! The Dreams take place entirely from """ + yuri_nickname + """'s perspective. Not only can you watch them, but actually influence them as well!
+With this system, you'll be able to peer inside Yuri's dreams, and watch them unfold before your very eyes, or, more accurately, watch them unfold from Yuri's eyes! The Dreams take place entirely from Yuri's perspective. Not only can you watch them, but actually influence them as well!
 You'll be presented choices, much like you would regular dialogue, that determine the way the Dreams play out!
 
-We hope you have fun with this system!"""
+We hope you have fun with this system!""")
     )
 
     poem_sp6 = Poem(
@@ -1380,19 +1380,21 @@ screen poem(currentpoem, paper="paper"):
         draggable True
         has vbox
         null height 40
+        $ _pt = __(currentpoem.title) if currentpoem.title else ""
+        $ _px = __(currentpoem.text) if currentpoem.text else ""
         if currentpoem.author == "yuri":
             if currentpoem.yuri_2:
-                text "[currentpoem.title]\n\n[currentpoem.text]" style "yuri_text"
+                text "[_pt]\n\n[_px]" style "yuri_text"
             elif currentpoem.yuri_3:
-                text "[currentpoem.title]\n\n[currentpoem.text]" style "yuri_text_3"
+                text "[_pt]\n\n[_px]" style "yuri_text_3"
             else:
-                text "[currentpoem.title]\n\n[currentpoem.text]" style "yuri_text"
+                text "[_pt]\n\n[_px]" style "yuri_text"
         elif currentpoem.author == "sayori":
-            text "[currentpoem.title]\n\n[currentpoem.text]" style "sayori_text"
+            text "[_pt]\n\n[_px]" style "sayori_text"
         elif currentpoem.author == "natsuki":
-            text "[currentpoem.title]\n\n[currentpoem.text]" style "natsuki_text"
+            text "[_pt]\n\n[_px]" style "natsuki_text"
         elif currentpoem.author == "monika":
-            text "[currentpoem.title]\n\n[currentpoem.text]" style "monika_text"
+            text "[_pt]\n\n[_px]" style "monika_text"
         null height 100
     vbar value YScrollValue(viewport="vp") style "poem_vbar"
 
