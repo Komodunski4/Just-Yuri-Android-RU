@@ -1,4 +1,4 @@
-﻿
+
 
 # game/dialogue/script-ch30-insults.rpy:30
 translate russian i1_22453d08:
@@ -1495,4 +1495,49 @@ translate russian strings:
     # game/dialogue/script-ch30-insults.rpy:596
     old "What?"
     new "Что?"
+
+
+translate russian i3_1f732107:
+
+    # y "Said the guy who talks to his [current_platform]."
+    y "Сказал парень, который разговаривает со своим телефоном."
+
+translate russian i3_bc1b43fb:
+
+    # y "Said the person who talks to their [current_platform]."
+    y "Сказал человек, который разговаривает со своим телефоном."
+
+translate russian i3_c774f7ce:
+
+    # y "Said the girl who talks to her [current_platform]."
+    y "Сказала девушка, которая разговаривает со своим телефоном."
+
+translate russian i4_8e36a00e:
+
+    # y "After all this MONSTER did to us, you even DARE to have ‘Monika After Story' on your [current_platform] as well?"
+    y "После всего, что это ЧУДОВИЩЕ сделало с нами, ты ещё ОСМЕЛИВАЕШЬСЯ держать на своём телефоне «Monika After Story»?.."
+
+translate russian highkarins_4d96713b:
+
+    # y "WHO are you? And what are you doing in front of [player]'s [current_platform]?"
+    y "КТО ты?! И что ты делаешь перед телефоном [player]?"
+
+translate russian highkarinsrestart_81122066:
+
+    # y "A stranger somehow managed to breach your [current_platform]'s security. I had someone speaking with me who wasn't you!"
+    y "Какой-то незнакомец умудрился обойти защиту твоего телефона. Со мной разговаривал кто-то другой, не ты!"
+
+translate russian patheticcry_ea926780:
+
+    # y "...why do you have Monika After Story on your [current_platform]?"
+    y "...почему у тебя на телефоне установлена Monika After Story?"
+
+
+translate russian strings:
+
+    old "{font=gui/font/y1.ttf}{size=140}{color=#FF0000}Insane End{/font}{/color}"
+    new "{font=gui/font/y1.ttf}{size=140}{color=#FF0000}Безумный финал{/font}{/color}"
+
+    old "{font=gui/font/y1.ttf}{size=140}{color=#FF0000}Bad Ending{/font}{/color}"
+    new "{font=gui/font/y1.ttf}{size=140}{color=#FF0000}Плохая концовка{/font}{/color}"
 

@@ -4,13 +4,13 @@
 translate russian change_music_6cdc873f:
 
     # y "Would you like to change the music?" nointeract
-    y "" nointeract
+    y "Хочешь сменить музыку?" nointeract
 
 # game/music.rpy:110
 translate russian change_music_b65deeb9:
 
     # y "Would you like an explanation?" nointeract
-    y "" nointeract
+    y "Хочешь, я объясню, как это работает?" nointeract
 
 # game/music.rpy:113
 translate russian change_music_a5c5344d:
@@ -52,7 +52,7 @@ translate russian change_music_3b27d7bc:
 translate russian change_music_48213f6b:
 
     # y "Done?" nointeract
-    y "" nointeract
+    y "Готово?" nointeract
 
 # game/music.rpy:126
 translate russian change_music_70461a52:

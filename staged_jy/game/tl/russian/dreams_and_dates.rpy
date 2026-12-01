@@ -1,4 +1,4 @@
-﻿
+
 
 # game/dreams_and_dates.rpy:205
 translate russian dates_menu_73ccc00a:
@@ -10539,4 +10539,16 @@ translate russian strings:
     # game/dreams_and_dates.rpy:4086
     old "Maybe not now [persistent.yuri_nickname]."
     new "Может быть, не сейчас, [persistent.yuri_nickname]."
+
+
+translate russian midpartsad_0569890c:
+
+    # y "You are not always here. And I don't blame you for it! You have your own life, you can't just stay Twenty-Four Seven in front of your [current_platform] listening to me rambling and maybe having a cup of tea with me every now and then."
+    y "Тебя не всегда бывает рядом. И я не виню тебя за это! У тебя есть своя жизнь — ты не можешь 24/7 сидеть в телефоне, слушая мою болтовню и изредка попивая со мной чай."
+
+
+translate russian strings:
+
+    old "Enter"
+    new "Войти"
 

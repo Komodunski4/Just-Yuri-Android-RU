@@ -36,6 +36,12 @@ init python:
             except Exception:
                 pass
 
+        def jy_import_saves():
+            try:
+                JyBridge.launchImportSavesPicker()
+            except Exception:
+                pass
+
         def jy_toast(msg):
             try:
                 JyBridge.showToastMessage(msg)
@@ -58,6 +64,9 @@ init python:
             pass
 
         def jy_backup_now():
+            pass
+
+        def jy_import_saves():
             pass
 
         def jy_toast(msg):
@@ -150,7 +159,7 @@ init python:
             return None
 
 screen jy_android_kb_btn():
-    if renpy.android:
+    if renpy.android and not renpy.get_screen("startTetris"):
         zorder 120
         button:
             xpos 1100
@@ -170,7 +179,7 @@ screen jy_android_kb_btn():
             text "⌨" size 20 color "#FFFFFF" align (0.5, 0.5) font "DejaVuSans.ttf"
 
 screen jy_karma_hud():
-    if persistent.jy_show_karma_hud and not main_menu and getattr(persistent, "first_run", False):
+    if persistent.jy_show_karma_hud and not main_menu and getattr(persistent, "first_run", False) and not renpy.get_screen("startTetris") and not renpy.get_screen("chess"):
         zorder 110
         $ _k_lvl, _k_pts, _s_lvl, _s_pts, _love = jy_get_hud_stats()
         frame:
@@ -328,6 +337,18 @@ screen jy_port_menu():
 
                     hbox:
                         spacing 12
+                        textbutton "Импорт сохранений (прошлый порт / ZIP)":
+                            xsize 832
+                            ysize 46
+                            background "#3B1E66"
+                            hover_background "#6D28D9"
+                            text_font "DejaVuSans.ttf"
+                            text_size 17
+                            text_color "#FFFFFF"
+                            action Function(jy_import_saves)
+
+                    hbox:
+                        spacing 12
                         textbutton "Язык: Русский":
                             xsize 410
                             ysize 48
@@ -349,7 +370,31 @@ screen jy_port_menu():
                             action Function(jy_switch_language, "english")
 
 init 999 python:
+    import time as _jy_time
+
     if renpy.android and "jy_android_kb_btn" not in config.overlay_screens:
         config.overlay_screens.append("jy_android_kb_btn")
     if "jy_karma_hud" not in config.overlay_screens:
         config.overlay_screens.append("jy_karma_hud")
+
+    _jy_last_persist_flush = 0.0
+    _jy_last_ext_sync = 0.0
+
+    def _jy_periodic_persist_cb():
+        global _jy_last_persist_flush, _jy_last_ext_sync
+        now = _jy_time.monotonic()
+        if now - _jy_last_persist_flush >= 5.0:
+            _jy_last_persist_flush = now
+            try:
+                renpy.persistent.update(False)
+            except Exception:
+                pass
+        if renpy.android and (now - _jy_last_ext_sync >= 15.0):
+            _jy_last_ext_sync = now
+            try:
+                JyBridge.syncSavesToExternalAsync(PythonSDLActivity.mActivity)
+            except Exception:
+                pass
+
+    if _jy_periodic_persist_cb not in config.periodic_callbacks:
+        config.periodic_callbacks.append(_jy_periodic_persist_cb)

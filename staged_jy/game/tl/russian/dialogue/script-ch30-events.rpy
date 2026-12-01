@@ -754,7 +754,7 @@ translate russian changeoutfit_dedc4d78:
 translate russian changeoutfit_514ee126:
 
     # y "What would you like me to put on, [player]?" nointeract
-    y "" nointeract
+    y "Что бы ты хотел, чтобы я надела, [player]?" nointeract
 
 # game/dialogue/script-ch30-events.rpy:402
 translate russian changeoutfit_eff4a55d:
@@ -886,7 +886,7 @@ translate russian changeoutfit_a611ec7b:
 translate russian changeoutfit_460d0906:
 
     # y "What do you think I should wear, [player]?" nointeract
-    y "" nointeract
+    y "Как думаешь, что мне стоит надеть, [player]?" nointeract
 
 # game/dialogue/script-ch30-events.rpy:476
 translate russian changeoutfit_6ee4185b:
@@ -970,7 +970,7 @@ translate russian changeoutfit_3d8d4285:
 translate russian changeoutfit_be63f371:
 
     # hdy "Don't you dare press that button!" nointeract
-    hdy "" nointeract
+    hdy "Только посмей нажать на эту кнопку!" nointeract
 
 # game/dialogue/script-ch30-events.rpy:553
 translate russian changeoutfit_a8a7deb9:
@@ -1234,7 +1234,7 @@ translate russian birthdaycake_2020_continue_f5bac298:
 translate russian birthdaycake_2020_continue_b23eb644:
 
     # y "[player]..." nointeract
-    y "" nointeract
+    y "[player]..." nointeract
 
 # game/dialogue/script-ch30-events.rpy:705
 translate russian birthdaycake_2020_continue_6e92cc87:
@@ -1876,7 +1876,7 @@ translate russian tea_ad78140b:
 translate russian caketest_744b309d:
 
     # y "choose cake" nointeract
-    y "" nointeract
+    y "Выбери торт" nointeract
 
 # game/dialogue/script-ch30-events.rpy:1112
 translate russian caketest_e52e5001:
@@ -4036,7 +4036,7 @@ translate russian new_year_2021_daa92f12:
 translate russian new_year_2021_6008d424:
 
     # y "But how has 2024 been for you?" nointeract
-    y "" nointeract
+    y "Но каким для тебя был 2024 год?" nointeract
 
 # game/dialogue/script-ch30-events.rpy:2088
 translate russian new_year_2021_48d5e0eb:

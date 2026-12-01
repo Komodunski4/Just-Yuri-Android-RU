@@ -13,8 +13,10 @@ import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import org.libsdl.app.SDLActivity
+import java.io.ByteArrayInputStream
 import java.io.File
 import java.util.concurrent.Executors
+import java.util.zip.ZipInputStream
 
 /**
  * Central Kotlin <-> Python (PyJNIus) helper for Just Yuri Android RU port:
@@ -25,6 +27,7 @@ import java.util.concurrent.Executors
 object JyBridge {
 
     const val JY_BASE_DIR_NAME = "justyuri-edition"
+    const val REQUEST_CODE_IMPORT_SAVES = 4209
     private const val EXT_BACKUP_PREF_KEY = "jy_ext_save_backup_enabled"
     private const val EXT_BACKUP_DIR_NAME = "JustYuri_RU"
 
@@ -223,38 +226,158 @@ object JyBridge {
 
     @JvmStatic
     fun restoreSavesFromExternalIfNeeded(context: Context): Boolean = synchronized(extBackupLock) {
-        if (!isExternalSaveBackupEnabled(context) || !hasExternalStorageAccess(context)) {
-            return@synchronized false
-        }
         val localSaves = getSavesDir(context)
         val localPersistent = File(localSaves, "persistent")
         if (localPersistent.exists() && localPersistent.length() > 0L) {
             return@synchronized false
         }
-        val extBase = getExternalBackupBaseDir()
-        val extSaves = File(extBase, "saves")
-        val extPersistent = File(extSaves, "persistent")
-        if (!extPersistent.exists() || extPersistent.length() <= 0L) {
-            return@synchronized false
+
+        val extDir = Environment.getExternalStorageDirectory()
+        val docsDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS)
+        val candidateSavesDirs = mutableListOf<File>()
+
+        if (isExternalSaveBackupEnabled(context) && hasExternalStorageAccess(context)) {
+            candidateSavesDirs.add(File(File(docsDir, EXT_BACKUP_DIR_NAME), "saves"))
         }
+        candidateSavesDirs.add(File(File(docsDir, "JustYuri"), "saves"))
+        candidateSavesDirs.add(File(File(extDir, "JustYuri_RU"), "saves"))
+        candidateSavesDirs.add(File(File(extDir, "JustYuri"), "saves"))
+        candidateSavesDirs.add(File(extDir, "Android/data/com.z.jy.portby.tdclub/files/saves"))
+        candidateSavesDirs.add(File(extDir, "Android/data/com.justyuri.androidport/files/saves"))
+        context.getExternalFilesDir(null)?.let {
+            candidateSavesDirs.add(File(it, "saves"))
+        }
+        candidateSavesDirs.add(File(context.filesDir, "saves"))
+
+        val matchedSaves = candidateSavesDirs.firstOrNull { dir ->
+            val p = File(dir, "persistent")
+            dir.exists() && dir.canRead() && p.exists() && p.canRead() && p.length() > 0L
+        } ?: return@synchronized false
+
         return@synchronized try {
             if (!localSaves.exists()) localSaves.mkdirs()
-            extSaves.listFiles()?.forEach { src ->
-                if (src.isFile && !src.name.endsWith(".tmp") && src.length() > 0L) {
+            matchedSaves.listFiles()?.forEach { src ->
+                if (src.isFile && !src.name.endsWith(".tmp") && src.name != "persistent.corrupt" && src.length() > 0L) {
                     src.copyTo(File(localSaves, src.name), overwrite = true)
                 }
             }
-            val extChars = File(extBase, "characters")
-            if (extChars.exists()) {
+            val matchedBase = matchedSaves.parentFile
+            val candidateChars = matchedBase?.let { File(it, "characters") }
+            if (candidateChars != null && candidateChars.exists() && candidateChars.canRead()) {
                 val localChars = getCharactersDir(context)
                 if (!localChars.exists()) localChars.mkdirs()
-                extChars.listFiles()?.forEach { f ->
+                candidateChars.listFiles()?.forEach { f ->
                     if (f.isFile && f.length() > 0L) {
                         f.copyTo(File(localChars, f.name), overwrite = true)
                     }
                 }
             }
             true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    @JvmStatic
+    fun launchImportSavesPicker() {
+        val activity = PythonSDLActivity.mActivity ?: return
+        activity.runOnUiThread {
+            try {
+                val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "*/*"
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+                activity.startActivityForResult(intent, REQUEST_CODE_IMPORT_SAVES)
+            } catch (_: Exception) {
+                showToastMessage("Не удалось открыть выбор файла")
+            }
+        }
+    }
+
+    @JvmStatic
+    fun handleImportSavesResult(activity: Activity, uri: Uri?) {
+        if (uri == null) return
+        extBackupExecutor.execute {
+            val ok = importSavesFromUri(activity, uri)
+            activity.runOnUiThread {
+                if (ok) {
+                    Toast.makeText(
+                        activity,
+                        "Сохранения импортированы! Перезапуск...",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    val intent = Intent(activity, JyBootActivity::class.java).apply {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    }
+                    activity.startActivity(intent)
+                    activity.finish()
+                    Runtime.getRuntime().exit(0)
+                } else {
+                    Toast.makeText(
+                        activity,
+                        "Выбранный файл не похож на persistent или ZIP-бэкап Just Yuri",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+    }
+
+    @JvmStatic
+    fun importSavesFromUri(context: Context, uri: Uri): Boolean = synchronized(extBackupLock) {
+        return@synchronized try {
+            val rawBytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                ?: return@synchronized false
+            if (rawBytes.size < 4) return@synchronized false
+
+            val localSaves = getSavesDir(context)
+            if (!localSaves.exists()) localSaves.mkdirs()
+            val localChars = getCharactersDir(context)
+            if (!localChars.exists()) localChars.mkdirs()
+
+            File(localSaves, "persistent.migrated").delete()
+            File(localSaves, "persistent.corrupt").delete()
+
+            val isZip = rawBytes[0] == 0x50.toByte() && rawBytes[1] == 0x4B.toByte()
+            var importedPersistent = false
+
+            if (isZip) {
+                ZipInputStream(ByteArrayInputStream(rawBytes)).use { zis ->
+                    var entry = zis.nextEntry
+                    while (entry != null) {
+                        if (!entry.isDirectory) {
+                            val name = entry.name.replace('\\', '/')
+                            val baseName = File(name).name
+                            when {
+                                baseName == "persistent" -> {
+                                    File(localSaves, "persistent").outputStream().use { zis.copyTo(it) }
+                                    importedPersistent = true
+                                }
+                                name.contains("/saves/") || baseName.endsWith(".save") -> {
+                                    if (baseName != "persistent.migrated" && baseName != "persistent.corrupt") {
+                                        File(localSaves, baseName).outputStream().use { zis.copyTo(it) }
+                                    }
+                                }
+                                baseName.endsWith(".chr") || baseName.endsWith(".gift") -> {
+                                    File(localChars, baseName).outputStream().use { zis.copyTo(it) }
+                                }
+                            }
+                        }
+                        zis.closeEntry()
+                        entry = zis.nextEntry
+                    }
+                }
+            } else {
+                // Direct persistent file selected (zlib stream typically starts with 0x78)
+                File(localSaves, "persistent").writeBytes(rawBytes)
+                importedPersistent = true
+            }
+
+            if (importedPersistent) {
+                syncSavesToExternal(context)
+            }
+            importedPersistent
         } catch (_: Exception) {
             false
         }

@@ -530,6 +530,9 @@ public class PythonSDLActivity extends SDLActivity {
             safUri = uri;
             final int takeFlags = resultData.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
             getContentResolver().takePersistableUriPermission(uri, takeFlags);
+        } else if (requestCode == JyBridge.REQUEST_CODE_IMPORT_SAVES && resultCode == RESULT_OK && resultData != null) {
+            JyBridge.handleImportSavesResult(this, resultData.getData());
+            return;
         }
 
         super.onActivityResult(requestCode, resultCode, resultData);

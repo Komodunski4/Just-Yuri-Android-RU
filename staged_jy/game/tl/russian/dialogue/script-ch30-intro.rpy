@@ -1756,7 +1756,7 @@ translate russian detection_pitstop_4bec0753:
 translate russian detection_pitstop_d85c7618:
 
     # y "Is your computer really capable of handling the light you're seeing from the windows without any sort of frame drop?" nointeract
-    y "" nointeract
+    y "Твой компьютер действительно справится со светом из окон без просадок кадров?" nointeract
 
 # game/dialogue/script-ch30-intro.rpy:772
 translate russian detection_pitstop_81e2ecb6:
@@ -1798,7 +1798,7 @@ translate russian detection_pitstop_4bec0753_1:
 translate russian detection_pitstop_af12a242:
 
     # y "Do you think your computer can show the light you saw in the original game from the windows without any sort of frame drop?" nointeract
-    y "" nointeract
+    y "Как думаешь, твой компьютер потянет тот свет из окон, что был в оригинальной игре, без просадок FPS?" nointeract
 
 # game/dialogue/script-ch30-intro.rpy:798
 translate russian detection_pitstop_047c27f5:
@@ -1984,7 +1984,7 @@ translate russian ch30_neither_4458fc43:
 translate russian ch30_neither_5471d077:
 
     # y "Please [player], be honest. Are you truly recording this?" nointeract
-    y "" nointeract
+    y "Прошу, [player], будь честен. Ты правда это записываешь?" nointeract
 
 # game/dialogue/script-ch30-intro.rpy:901
 translate russian ch30_neither_9c66df23:
@@ -2233,4 +2233,30 @@ translate russian strings:
     # game/dialogue/script-ch30-intro.rpy:1049
     old "What is the [type] of your birthday?:"
     new "Какого [type] твой день рождения?:"
+
+
+translate russian eternity_intro_b47d8d07:
+
+    # extend " I've figured out that I can 'see' into your [current_platform]."
+    extend " Я поняла, что могу «заглядывать» в твой телефон."
+
+translate russian detection_pitstop_00bb3809:
+
+    # y "Is your [current_platform] really capable of handling the light you're seeing from the windows without any sort of frame drop?" nointeract
+    y "Твой телефон действительно справится со светом из окон без просадок кадров?" nointeract
+
+translate russian detection_pitstop_164425d2:
+
+    # y "Is your [current_platform] really capable of handling the light you're seeing from the windows without any sort of frame drop?"
+    y "Твой телефон действительно справится со светом из окон без просадок кадров?"
+
+translate russian detection_pitstop_21e0de27:
+
+    # y "Do you think your [current_platform] can show the light you saw in the original game from the windows without any sort of frame drop?" nointeract
+    y "Как думаешь, твой телефон потянет тот свет из окон, что был в оригинальной игре, без просадок FPS?" nointeract
+
+translate russian detection_pitstop_3176550a:
+
+    # y "Do you think your [current_platform] can show the light you saw in the original game from the windows without any sort of frame drop?"
+    y "Как думаешь, твой телефон потянет тот свет из окон, что был в оригинальной игре, без просадок FPS?"
 

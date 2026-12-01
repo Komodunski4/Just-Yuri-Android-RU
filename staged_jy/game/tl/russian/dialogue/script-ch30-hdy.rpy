@@ -2908,7 +2908,7 @@ translate russian HDY_thebigquestion_44fb807f:
 translate russian HDY_thebigquestion_1cb92023:
 
     # hdy "Do you think hotdogs are tasty?" nointeract
-    hdy "" nointeract
+    hdy "Как думаешь, хот-доги вкусные?" nointeract
 
 # game/dialogue/script-ch30-hdy.rpy:1639
 translate russian HDY_thebigquestion_6d23fd4f:
@@ -3387,4 +3387,20 @@ translate russian strings:
     # game/dialogue/script-ch30-hdy.rpy:1690
     old "Wait what?"
     new "Погоди, что?"
+
+
+translate russian HDY_wallpaper_8ea7aeb1:
+
+    # hdy "I've been snooping around your [current_platform] and noticed something [player]..."
+    hdy "Я тут порылся в твоём телефоне и кое-что заметил, [player]..."
+
+translate russian HDY_familyguy_efa5568a:
+
+    # hdy "UOP! You have virus in [current_platform]!"
+    hdy "УОП! У тебя вирус в телефоне!"
+
+translate russian HDY_censorship_62237949:
+
+    # hdy "I am actively being censored by the dev team, my 100\% power is too violent for your mortal minds to comprehend."
+    hdy "Команда разработчиков меня вовсю цензурит: мои 100\% силы слишком жестоки для ваших смертных умов."
 

@@ -205,9 +205,9 @@ label tetris:
                 $ show_chr("A-ABAAA-AMAM")
                 python:
                     if sanity_lvl() >= 3:
-                        placeholder = "contest"
+                        placeholder = jy_tr("contest")
                     elif sanity_lvl() <= 3:
-                        placeholder = "thrill"
+                        placeholder = jy_tr("thrill")
                 y "There's nothing wrong with a nice [placeholder] every once in a while..."
                 #If sanity 1-2 "thrill"
                 #If sanity 3-5 "contest"
@@ -1170,8 +1170,29 @@ label tetris_over:
 
     jump ch30_loop
 
+label tetris_abort:
+    $ change_music(current_music)
+    $ hide_tetris_controls()
+    $ show_chr("A-ABAAA-AAAA")
+    jump ch30_loop
+
 screen startTetris(AI_difficulty):
+    modal True
     $ show_tetris_controls()
+    key "K_ESCAPE" action [Function(hide_tetris_controls), Jump("tetris_abort")]
+
+    textbutton ("✕  " + jy_tr("Exit")):
+        xpos 20
+        ypos 330
+        xysize (128, 42)
+        background "#3D2060CC"
+        hover_background "#6D28D9EE"
+        text_font "DejaVuSans.ttf"
+        text_size 18
+        text_color "#FFFFFF"
+        text_align (0.5, 0.5)
+        action [Function(hide_tetris_controls), Jump("tetris_abort")]
+
     if AI_difficulty != "CO_OP":
         fixed:
             area (150, 120, 600, 1100)
@@ -1185,11 +1206,17 @@ screen startTetris(AI_difficulty):
             area (900, 120, 600, 1100)
             default tetris_Yuri = tetris(AI_difficulty)
             add tetris_Yuri
+
+        if tetris_player.game_over or tetris_Yuri.game_over:
+            timer 0.35 action [Function(hide_tetris_controls), Jump("tetris_over")]
     else:
         fixed:
             area (50, 120, 600, 1100)
             default tetris_Co_OP = Co_OP_tetris()
             add tetris_Co_OP
+
+        if tetris_Co_OP.game_over:
+            timer 0.35 action [Function(hide_tetris_controls), Jump("tetris_over")]
 
 init python:
 #-----------------------------------------Tetris----------------------------------------------------#
@@ -1451,8 +1478,9 @@ init python:
                 x = 5
                 y = 1
                 move_time = 0.300
-                speed = 0.60 - 2
+                speed = 0.55
             self.was_it_hold = False
+            self.soft_drop = False
             self.temp_position = 3
             self.current_shape = current_shape()
             self.level = 1
@@ -1463,13 +1491,27 @@ init python:
             self.winner = None
             self.Yuri_Face = 0
 
+        def can_place(self, shape, x, y):
+            rows = len(self.stage)
+            cols = len(self.stage[0])
+            for idr, row in enumerate(shape):
+                for idc, col in enumerate(row):
+                    if col != 0:
+                        nx, ny = x + idc, y + idr
+                        if ny < 0 or ny >= rows or nx < 0 or nx >= cols:
+                            return False
+                        if self.stage[ny][nx] != 0:
+                            return False
+            return True
+
         #Function which add shape to stage.
         #Arguments current x and y position of shape in stage
         def addShapeToStage(self, current_x, current_y):
             for idr, row in enumerate(self.current_shape.shape):
                 for idc, column in enumerate(row):
                     if column != 0:
-                        self.stage[current_y+idr][current_x+idc]=column
+                        if 0 <= current_y + idr < len(self.stage) and 0 <= current_x + idc < len(self.stage[0]):
+                            self.stage[current_y+idr][current_x+idc]=column
 
         def render(self, width, height, st, at):
             global PlayerForYuri
@@ -1503,11 +1545,9 @@ init python:
                     winner(0)
 
             if self.game_over:
-                import pygame
-                while True:
-                    for event in pygame.event.get():
-                        if event.type == pygame.KEYDOWN:
-                            renpy.jump("tetris_over")
+                r = renpy.Render(width, height)
+                renpy.restart_interaction()
+                return r
 
             ####################################################################################
             #Function which check if there are lines. If yes, add it to score and return new stage
@@ -1611,11 +1651,10 @@ init python:
 
             if self.oldst is None:
                 self.oldst = st
-            if self.level > 19:
-                speed_Y = 18
-            else:
-                speed_Y = self.level
-            if self.AI == 1:
+            if self.AI == 0:
+                base_speed = max(0.08, 0.55 - (self.level - 1) * 0.035)
+                self.current_shape.speed = 0.035 if self.soft_drop else base_speed
+            elif self.AI == 1:
                 if self.current_shape.y >= 10:
                     self.current_shape.speed = 0.30
             elif self.AI == 2:
@@ -1623,16 +1662,16 @@ init python:
                     self.current_shape.speed = 0.15
             elif self.AI == 3:
                 if self.current_shape.y >= 2.5:
-                    self.current_shape.speed = 0.075
+                    self.current_shape.speed = 0.08
             elif self.AI == 4:
-                if self.current_shape.y >= 0.625:
-                    self.current_shape.speed = 0.0375 - 13
+                if self.current_shape.y >= 1:
+                    self.current_shape.speed = 0.05
             elif self.AI == 5:
-                if self.current_shape.y >= 0.3125:
-                    self.current_shape.speed = 0.01875 - 26
+                if self.current_shape.y >= 1:
+                    self.current_shape.speed = 0.035
             elif self.AI == 6:
-                if self.current_shape.y >= 0.15625:
-                    self.current_shape.speed = 0.009375 - 39
+                if self.current_shape.y >= 1:
+                    self.current_shape.speed = 0.025
 
             if self.temp_position == self.current_shape.y:
                 if len(self.movesAI) != 0:
@@ -1720,9 +1759,9 @@ init python:
                             shape = renpy.render(self.color_9, width, height, st, at)
                             r.blit(shape, (int(sx - self.PIXEL_SIZE / 2) + self.PIXEL_SIZE * idc, int(sy - self.PIXEL_SIZE / 2) + self.PIXEL_SIZE * idr))
 
-            b = "Lines - %(s)d " % {"s":self.allLines }
-            c = "Level - %(s)d " % {"s":self.level}
-            d = "Next:"
+            b = jy_tr("Lines - %(s)d ") % {"s":self.allLines }
+            c = jy_tr("Level - %(s)d ") % {"s":self.level}
+            d = jy_tr("Next:")
 
             f = Text(b)
             g = Text(c)
@@ -1738,19 +1777,19 @@ init python:
                 r.blit(text_level_render, (-120, -50))
                 r.blit(text_next_render, (-120, -10))
                 draw_shape(-100, 40, self.current_shape.next_shape,0)
-                i = "Hold:"
+                i = jy_tr("Hold:")
                 j = Text(i)
                 text_hold_render = renpy.render(j, width, height, st, at)
                 r.blit(text_hold_render, (-120, 100))
                 draw_shape(-100, 160, self.current_shape.shape_hold,0)
                 if LineLimit != 0:
-                    i = "Line to Victory - %(s)d " % {"s":LineLimit}
+                    i = jy_tr("Line to Victory - %(s)d ") % {"s":LineLimit}
                     j = Text(i)
                     text_line = renpy.render(j, width, height, st, at)
                     r.blit(text_line, (420, -100))
                     PlayerForYuri = self.allLines
                 elif TetrisScore != 0:
-                    a = "Score - %(s)d " % {"s":self.score }
+                    a = jy_tr("Score - %(s)d ") % {"s":self.score }
                     e = Text(a)
                     text_score_render = renpy.render(e, width, height, st, at)
                     r.blit(text_score_render, (30, -100))
@@ -1807,7 +1846,7 @@ init python:
                 r.blit(text_level_render, (250, -50))
                 r.blit(text_next_render, (250, -10))
                 if TetrisScore != 0:
-                    a = "Score - %(s)d " % {"s":self.score }
+                    a = jy_tr("Score - %(s)d ") % {"s":self.score }
                     e = Text(a)
                     text_score_render = renpy.render(e, width, height, st, at)
                     r.blit(text_score_render, (30, -100))
@@ -1819,110 +1858,33 @@ init python:
             renpy.redraw(self, 0)
             return r
         ############################################################################################################################
-        # Rotate piecec functions
+        # Rotate piece functions
         def rotateClockWise(self, mat):
-            tempShape = mat
-            tempRow = tempShape
-            tempX = self.current_shape.x
-            tempY = self.current_shape.y
-            ifRotation = True
             renpy.sound.play(self.soundrotate)
             lenRow = len(mat)
             lenCol = len(mat[0])
-            #Rotation of Long I piece:
-            # I to -
-            if lenRow == 4:
-                tempRow = [[] for _ in range(lenCol)]
-                for idr, row in enumerate(mat):
-                    lenColumn = len(row)
-                    for idc, column in enumerate(row):
-                        tempRow[idc].insert(0,column)
-                self.current_shape.y+=1
-                if self.stage[self.current_shape.y][self.current_shape.x-1] == 0:
-                    self.current_shape.x-=1
-                for idc, row in enumerate(tempRow[0]):
-                    if self.stage[self.current_shape.y][self.current_shape.x+idc] != 0:
-                        ifRotation = False
-                        break
-            # - to I
-            elif lenRow == 1:
-                tempRow = [[] for _ in range(lenCol)]
-                for idr, row in enumerate(mat):
-                    lenColumn = len(row)
-                    for idc, column in enumerate(row):
-                        tempRow[idc].insert(0,column)
-                self.current_shape.y-=1
-                self.current_shape.x+=1
-                for idr, row in enumerate(tempRow):
-                    if self.stage[self.current_shape.y+idr][self.current_shape.x] != 0:
-                        ifRotation = False
-                        break
-            #Rotation of Z,L ,T piece
-            # xxx    xx
-            # xxx to xx
-            #        xx
-            elif lenRow == 2 and lenCol != 2:
-                tempRow = [[] for _ in range(lenCol)]
-                for idr, row in enumerate(mat):
-                    lenColumn = len(row)
-                    for idc, column in enumerate(row):
-                        tempRow[idc].insert(0,column)
-                for idr, row in enumerate(tempRow):
-                    for idc, column in enumerate(row):
-                        if column != 0:
-                            if self.stage[self.current_shape.y+idr][self.current_shape.x+idc] != 0:
-                                ifRotation = False
-                                break
-            # xx    xxx
-            # xx to xxx
-            # xx
-            elif lenRow == 3:
-                tempRow = [[] for _ in range(lenCol)]
-                for idr, row in enumerate(mat):
-                    lenColumn = len(row)
-                    for idc, column in enumerate(row):
-                        tempRow[idc].insert(0,column)
-                if self.stage[self.current_shape.y][self.current_shape.x+len(tempRow[0])-1] != 0:
-                    self.current_shape.x-=1
-                for idr, row in enumerate(tempRow):
-                    for idc, column in enumerate(row):
-                        if column != 0:
-                            if self.stage[self.current_shape.y+idr][self.current_shape.x+idc] != 0:
-                                ifRotation = False
-                                break
-            elif lenRow == 2 and lenCol == 2:
-                ifRotation = True
-            #Fail the rotation, back to orginal position
-            if ifRotation == False:
-                tempRow = tempShape
-                self.current_shape.x = tempX
-                self.current_shape.y = tempY
-            return tempRow
-            ###################################################################################################################
+            if lenRow == 2 and lenCol == 2:
+                return mat
+            tempRow = [[] for _ in range(lenCol)]
+            for idr, row in enumerate(mat):
+                for idc, column in enumerate(row):
+                    tempRow[idc].insert(0, column)
+            # Wall-kick offsets so rotating next to walls/pieces works naturally
+            for dx in (0, -1, 1, -2, 2):
+                if self.can_place(tempRow, self.current_shape.x + dx, self.current_shape.y):
+                    self.current_shape.x += dx
+                    return tempRow
+                if self.can_place(tempRow, self.current_shape.x + dx, self.current_shape.y - 1):
+                    self.current_shape.x += dx
+                    self.current_shape.y -= 1
+                    return tempRow
+            return mat
 
         def find_bottom(self):
-            temp_y = 0
-            for idr in range(self.current_shape.y+len(self.current_shape.shape)-1, 22):
-                for idc, column in enumerate(self.current_shape.shape[0]):
-                    if self.stage[idr][self.current_shape.x + idc ] != 0:
-                        temp_y = idr-len(self.current_shape.shape)
-                        break
-                if temp_y != 0:
-                    break
-            for position in range(0, 4):
-                temp_fit = True
-                for idr, row in enumerate(self.current_shape.shape):
-                    for idc, column in enumerate(row):
-                        if column != 0:
-                            if self.stage[temp_y+idr][self.current_shape.x + idc] != 0:
-                                temp_fit = False
-                                break
-                if temp_fit:
-                    temp_y += 1
-                else:
-                    temp_y -= 1
-                    break
-            return temp_y
+            ty = self.current_shape.y
+            while self.can_place(self.current_shape.shape, self.current_shape.x, ty + 1):
+                ty += 1
+            return ty
 
         def player_t_spin(shape, stage):
             if shape[0][1] != 0 and shape[1][0] != 0 and shape[1][2] != 0 and shape[2][1] != 0:
@@ -1938,56 +1900,44 @@ init python:
 
         def event(self, ev, x, y, st):
             import pygame
-            temp_can_left = True
-            temp_can_right = True
-            if self.level > 19:
-                self.current_shape.speed = 0.20
-            else:
-                self.current_shape.speed = 0.20
-            if ev.type == pygame.KEYDOWN and self.AI == 0:
+            if self.AI != 0 or self.game_over:
+                return
+            if ev.type == pygame.KEYUP and ev.key == pygame.K_DOWN:
+                self.soft_drop = False
+                return
+            if ev.type == pygame.KEYDOWN:
                 if ev.key == pygame.K_UP:
                     self.current_shape.shape = self.rotateClockWise(self.current_shape.shape)
                 elif ev.key == pygame.K_LEFT:
-                    renpy.sound.play(self.soundmove)
-                    for idr, row in enumerate(self.current_shape.shape):
-                        for idc, column in enumerate(row):
-                            if column != 0:
-                                if self.stage[self.current_shape.y + idr][self.current_shape.x - 1 + idc] != 0:
-                                    temp_can_left = False
-                                    break
-                    if temp_can_left:
+                    if self.can_place(self.current_shape.shape, self.current_shape.x - 1, self.current_shape.y):
+                        renpy.sound.play(self.soundmove)
                         self.current_shape.x -= 1
                 elif ev.key == pygame.K_RIGHT:
-                    renpy.sound.play(self.soundmove)
-                    for idr, row in enumerate(self.current_shape.shape):
-                        for idc, column in enumerate(row):
-                            if column != 0:
-                                if self.stage[self.current_shape.y + idr][self.current_shape.x + 1 + idc ] != 0:
-                                    temp_can_right = False
-                                    break
-                    if temp_can_right:
+                    if self.can_place(self.current_shape.shape, self.current_shape.x + 1, self.current_shape.y):
+                        renpy.sound.play(self.soundmove)
                         self.current_shape.x += 1
                 elif ev.key == pygame.K_DOWN:
-                    self.current_shape.speed = 0.002
+                    self.soft_drop = True
+                    if self.can_place(self.current_shape.shape, self.current_shape.x, self.current_shape.y + 1):
+                        self.current_shape.y += 1
+                        self.current_shape.move_time = 0.045
                 elif ev.key == pygame.K_SPACE:
-                    #if player_t_spin(self.current_shape.shape, self.stage):
-                    #    renpy.sound.play(self.soundbdrop)
-                    #    self.addShapeToStage(self.current_shape.x, self.find_bottom())
-                    #    self.new_shape = True
-                    #else:
-                    renpy.sound.play(self.soundbdrop)
-                    self.addShapeToStage(self.current_shape.x, self.find_bottom())
-                    self.new_shape = True
-                elif ev.key == pygame.K_q and self.current_shape.shape_hold == "" and self.was_it_hold ==False:
+                    if not self.new_shape:
+                        renpy.sound.play(self.soundbdrop)
+                        drop_y = self.find_bottom()
+                        self.addShapeToStage(self.current_shape.x, drop_y)
+                        self.new_shape = True
+                elif ev.key == pygame.K_q and self.current_shape.shape_hold == "" and not self.was_it_hold:
                     self.current_shape.shape_hold = self.current_shape.shape
                     self.new_shape = True
                 elif ev.key == pygame.K_e and self.current_shape.shape_hold != "":
-                    self.current_shape.next_shape = self.current_shape.shape
-                    self.current_shape.shape = self.current_shape.shape_hold
-                    self.current_shape.shape_hold = ""
-                    self.current_shape.x = 5
-                    self.current_shape.y = 1
-                    self.was_it_hold = True
+                    if self.can_place(self.current_shape.shape_hold, 5, 1):
+                        self.current_shape.next_shape = self.current_shape.shape
+                        self.current_shape.shape = self.current_shape.shape_hold
+                        self.current_shape.shape_hold = ""
+                        self.current_shape.x = 5
+                        self.current_shape.y = 1
+                        self.was_it_hold = True
 
         def rotateClockWiseAI(self):
             lenRow = len(self.current_shape.shape)
@@ -2399,6 +2349,7 @@ init python:
                 move_time = 0.300
                 speed = 0.20
 
+            self.soft_drop = False
             self.temp_position = 3
             self.current_shape_player = current_shape_player()
             self.current_shape_Yuri = current_shape_Yuri ()
@@ -2410,13 +2361,27 @@ init python:
             self.game_over = False
             self.winner = None
 
+        def can_place(self, shape, x, y):
+            rows = len(self.stage)
+            cols = len(self.stage[0])
+            for idr, row in enumerate(shape):
+                for idc, col in enumerate(row):
+                    if col != 0:
+                        nx, ny = x + idc, y + idr
+                        if ny < 0 or ny >= rows or nx < 0 or nx >= cols:
+                            return False
+                        if self.stage[ny][nx] != 0:
+                            return False
+            return True
+
         #Function which add shape to stage.
         #Arguments current x and y position of shape in stage
         def addShapeToStage(self, current_shape, current_x, current_y):
             for idr, row in enumerate(current_shape.shape):
                 for idc, column in enumerate(row):
                     if column != 0:
-                        self.stage[current_y+idr][current_x+idc]=column
+                        if 0 <= current_y + idr < len(self.stage) and 0 <= current_x + idc < len(self.stage[0]):
+                            self.stage[current_y+idr][current_x+idc]=column
 
         def render(self, width, height, st, at):
             #Win/lose conditions               ):
@@ -2432,10 +2397,9 @@ init python:
                     TetrisWinner = 2
                 else:
                     TetrisWinner = 3
-                while True:
-                    for event in pygame.event.get():
-                        if event.type == pygame.KEYDOWN:
-                            renpy.jump("tetris_over")
+                r = renpy.Render(width, height)
+                renpy.restart_interaction()
+                return r
 
             ####################################################################################
             #Function which check if there are lines. If yes, add it to score and return new stage
@@ -2551,6 +2515,8 @@ init python:
 
             dtime = st - self.oldst
             self.oldst = st
+            base_speed = max(0.08, 0.55 - (self.level - 1) * 0.035)
+            self.current_shape_player.speed = 0.035 if self.soft_drop else base_speed
             temp_can_go_down = True
 
             #Player
@@ -2573,16 +2539,17 @@ init python:
                 self.current_shape_player.move_time -= dtime
 
             #Yuri
+            temp_can_go_down_yuri = True
             if self.current_shape_Yuri.move_time <= 0:
                 # Check if bottom is empty
                 for idr, row in enumerate(self.current_shape_Yuri.shape):
                     for idc, column in enumerate(row):
                         if column != 0:
                             if self.stage[self.current_shape_Yuri.y + 1 + idr][self.current_shape_Yuri.x + idc] != 0:
-                                temp_can_go_down = False
+                                temp_can_go_down_yuri = False
                                 renpy.sound.play(self.soundbdrop)
                                 break
-                if temp_can_go_down != False:
+                if temp_can_go_down_yuri != False:
                     self.current_shape_Yuri.move_time = self.current_shape_Yuri.speed
                     self.current_shape_Yuri.y += 1
                 else:
@@ -2654,12 +2621,12 @@ init python:
                             shape = renpy.render(self.color_9, width, height, st, at)
                             r.blit(shape, (int(sx - self.PIXEL_SIZE / 2) + self.PIXEL_SIZE * idc, int(sy - self.PIXEL_SIZE / 2) + self.PIXEL_SIZE * idr))
 
-            a = "Score - %(s)d " % {"s":self.score }
-            b = "Lines - %(s)d " % {"s":self.allLines }
-            c = "Level - %(s)d " % {"s":self.level}
-            d = "Next player:"
-            i = "Best Score - %(s)d " % {"s":persistent.best_co_op_tetris_score }
-            k = "Next Yuri:"
+            a = jy_tr("Score - %(s)d ") % {"s":self.score }
+            b = jy_tr("Lines - %(s)d ") % {"s":self.allLines }
+            c = jy_tr("Level - %(s)d ") % {"s":self.level}
+            d = jy_tr("Next player:")
+            i = jy_tr("Best Score - %(s)d ") % {"s":persistent.best_co_op_tetris_score }
+            k = jy_tr("Next Yuri:")
 
             e = Text(a)
             f = Text(b)
@@ -2694,147 +2661,62 @@ init python:
             renpy.redraw(self, 0)
             return r
         ############################################################################################################################
-        # Rotate piecec functions
+        # Rotate piece functions
         def rotateClockWise(self, mat):
-            tempShape = mat
-            tempRow = tempShape
-            tempX = self.current_shape_player.x
-            tempY = self.current_shape_player.y
-            ifRotation = True
             renpy.sound.play(self.soundrotate)
             lenRow = len(mat)
             lenCol = len(mat[0])
-            #Rotation of Long I piece:
-            # I to -
-            if lenRow == 4:
-                tempRow = [[] for _ in range(lenCol)]
-                for idr, row in enumerate(mat):
-                    lenColumn = len(row)
-                    for idc, column in enumerate(row):
-                        tempRow[idc].insert(0,column)
-                self.current_shape_player.y+=1
-                if self.stage[self.current_shape_player.y][self.current_shape_player.x-1] == 0:
-                    self.current_shape_player.x-=1
-                for idc, row in enumerate(tempRow[0]):
-                    if self.stage[self.current_shape_player.y][self.current_shape_player.x+idc] != 0:
-                        ifRotation = False
-                        break
-            # - to I
-            elif lenRow == 1:
-                tempRow = [[] for _ in range(lenCol)]
-                for idr, row in enumerate(mat):
-                    lenColumn = len(row)
-                    for idc, column in enumerate(row):
-                        tempRow[idc].insert(0,column)
-                self.current_shape_player.y-=1
-                self.current_shape_player.x+=1
-                for idr, row in enumerate(tempRow):
-                    if self.stage[self.current_shape_player.y+idr][self.current_shape_player.x] != 0:
-                        ifRotation = False
-                        break
-            #Rotation of Z,L ,T piece
-            # xxx    xx
-            # xxx to xx
-            #        xx
-            elif lenRow == 2 and lenCol != 2:
-                tempRow = [[] for _ in range(lenCol)]
-                for idr, row in enumerate(mat):
-                    lenColumn = len(row)
-                    for idc, column in enumerate(row):
-                        tempRow[idc].insert(0,column)
-                for idr, row in enumerate(tempRow):
-                    for idc, column in enumerate(row):
-                        if column != 0:
-                            if self.stage[self.current_shape_player.y+idr][self.current_shape_player.x+idc] != 0:
-                                ifRotation = False
-                                break
-            # xx    xxx
-            # xx to xxx
-            # xx
-            elif lenRow == 3:
-                tempRow = [[] for _ in range(lenCol)]
-                for idr, row in enumerate(mat):
-                    lenColumn = len(row)
-                    for idc, column in enumerate(row):
-                        tempRow[idc].insert(0,column)
-                if self.stage[self.current_shape_player.y][self.current_shape_player.x+len(tempRow[0])-1] != 0:
-                    self.current_shape_player.x-=1
-                for idr, row in enumerate(tempRow):
-                    for idc, column in enumerate(row):
-                        if column != 0:
-                            if self.stage[self.current_shape_player.y+idr][self.current_shape_player.x+idc] != 0:
-                                ifRotation = False
-                                break
-            elif lenRow == 2 and lenCol == 2:
-                ifRotation = True
-            #Fail the rotation, back to orginal position
-            if ifRotation == False:
-                tempRow = tempShape
-                self.current_shape_player.x = tempX
-                self.current_shape_player.y = tempY
-            return tempRow
-            ####################################################################################################################
+            if lenRow == 2 and lenCol == 2:
+                return mat
+            tempRow = [[] for _ in range(lenCol)]
+            for idr, row in enumerate(mat):
+                for idc, column in enumerate(row):
+                    tempRow[idc].insert(0, column)
+            for dx in (0, -1, 1, -2, 2):
+                if self.can_place(tempRow, self.current_shape_player.x + dx, self.current_shape_player.y):
+                    self.current_shape_player.x += dx
+                    return tempRow
+                if self.can_place(tempRow, self.current_shape_player.x + dx, self.current_shape_player.y - 1):
+                    self.current_shape_player.x += dx
+                    self.current_shape_player.y -= 1
+                    return tempRow
+            return mat
+
         def find_bottom(self):
-            temp_y = 0
-            for idr in range(self.current_shape_player.y, 22):
-                for idc, column in enumerate(self.current_shape_player.shape[0]):
-                    if self.stage[idr][self.current_shape_player.x + idc ] != 0:
-                        temp_y = idr-len(self.current_shape_player.shape)
-                        break
-                if temp_y != 0:
-                    break
-            for position in range(0, 4):
-                temp_fit = True
-                for idr, row in enumerate(self.current_shape_player.shape):
-                    for idc, column in enumerate(row):
-                        if column != 0:
-                            if self.stage[temp_y+idr][self.current_shape_player.x + idc] != 0:
-                                temp_fit = False
-                                break
-                if temp_fit:
-                    temp_y += 1
-                else:
-                    temp_y -= 1
-                    break
-            return temp_y
+            ty = self.current_shape_player.y
+            while self.can_place(self.current_shape_player.shape, self.current_shape_player.x, ty + 1):
+                ty += 1
+            return ty
 
         def event(self, ev, x, y, st):
             import pygame
-            temp_can_left = True
-            temp_can_right = True
-            if self.level > 19:
-                self.current_shape.speed = 0.20
-            else:
-                self.current_shape_player.speed = 0.20
+            if self.game_over:
+                return
+            if ev.type == pygame.KEYUP and ev.key == pygame.K_DOWN:
+                self.soft_drop = False
+                return
             if ev.type == pygame.KEYDOWN:
                 if ev.key == pygame.K_UP:
                     self.current_shape_player.shape = self.rotateClockWise(self.current_shape_player.shape)
                 elif ev.key == pygame.K_LEFT:
-                    renpy.sound.play(self.soundmove)
-                    for idr, row in enumerate(self.current_shape_player.shape):
-                        for idc, column in enumerate(row):
-                            if column != 0:
-                                if self.stage[self.current_shape_player.y + idr][self.current_shape_player.x - 1 + idc] != 0:
-                                    temp_can_left = False
-                                    break
-                    if temp_can_left:
+                    if self.can_place(self.current_shape_player.shape, self.current_shape_player.x - 1, self.current_shape_player.y):
+                        renpy.sound.play(self.soundmove)
                         self.current_shape_player.x -= 1
                 elif ev.key == pygame.K_RIGHT:
-                    renpy.sound.play(self.soundmove)
-                    for idr, row in enumerate(self.current_shape_player.shape):
-                        for idc, column in enumerate(row):
-                            if column != 0:
-                                if self.stage[self.current_shape_player.y + idr][self.current_shape_player.x + 1 + idc ] != 0:
-                                    temp_can_right = False
-                                    break
-                    if temp_can_right:
+                    if self.can_place(self.current_shape_player.shape, self.current_shape_player.x + 1, self.current_shape_player.y):
+                        renpy.sound.play(self.soundmove)
                         self.current_shape_player.x += 1
                 elif ev.key == pygame.K_DOWN:
-                    self.current_shape_player.speed = 0.002
+                    self.soft_drop = True
+                    if self.can_place(self.current_shape_player.shape, self.current_shape_player.x, self.current_shape_player.y + 1):
+                        self.current_shape_player.y += 1
+                        self.current_shape_player.move_time = 0.045
                 elif ev.key == pygame.K_SPACE:
-                    renpy.sound.play(self.soundbdrop)
-                    self.addShapeToStage(self.current_shape_player, self.current_shape_player.x, self.find_bottom())
-                    self.new_shape_player = True
+                    if not self.new_shape_player:
+                        renpy.sound.play(self.soundbdrop)
+                        drop_y = self.find_bottom()
+                        self.addShapeToStage(self.current_shape_player, self.current_shape_player.x, drop_y)
+                        self.new_shape_player = True
 
         def rotateClockWiseAI(self):
             lenRow = len(self.current_shape_Yuri.shape)

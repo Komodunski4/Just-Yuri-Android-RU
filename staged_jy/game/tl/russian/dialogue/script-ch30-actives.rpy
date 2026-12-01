@@ -1,4 +1,4 @@
-﻿
+
 
 # game/dialogue/script-ch30-actives.rpy:14
 translate russian a1_b962f211:
@@ -358,7 +358,7 @@ translate russian a2_3b6a7d72:
 translate russian a2_de678903:
 
     # y "Would it be fine if I took these off?" nointeract
-    y "" nointeract
+    y "Можно мне их снять?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:230
 translate russian a2_bbb16a71:
@@ -562,7 +562,7 @@ translate russian a5_1594db21:
 translate russian a5_eb17d059:
 
     # y "Since I'm not really reading at the moment, do you want me to take these glasses off?" nointeract
-    y "" nointeract
+    y "Раз я сейчас не читаю, хочешь, чтобы я сняла очки?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:321
 translate russian a5_8fd025cc:
@@ -796,7 +796,7 @@ translate russian a6_71a86863_5:
 translate russian a6_59c0188a:
 
     # y "D-do you really mean t-that, [player]...?" nointeract
-    y "" nointeract
+    y "Т-ты правда так думаешь, [player]?.." nointeract
 
 # game/dialogue/script-ch30-actives.rpy:427
 translate russian a6_80b288f4:
@@ -1090,7 +1090,7 @@ translate russian a11_99442171:
 translate russian a11_fc322476:
 
     # y "What do you feel about knives, [player]?" nointeract
-    y "" nointeract
+    y "Как ты относишься к ножам, [player]?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:536
 translate russian a11_b807fb65:
@@ -2278,7 +2278,7 @@ translate russian a20_7152350c:
 translate russian a20_56543413:
 
     # y "Would you like to change the background?" nointeract
-    y "" nointeract
+    y "Хочешь сменить фон?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:984
 translate russian a20_7d23d4ef:
@@ -2290,7 +2290,7 @@ translate russian a20_7d23d4ef:
 translate russian a20_f7d2f493:
 
     # y "If I may ask, would you like to change the background?" nointeract
-    y "" nointeract
+    y "Если можно спросить, хочешь сменить фон?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:991
 translate russian a20_7d23d4ef_1:
@@ -2308,7 +2308,7 @@ translate russian a21_b55a4d4a:
 translate russian poetrymenu_38271179:
 
     # y "I have several poems that we can read, including the ones I wrote, so please, choose which ones you want to read!" nointeract
-    y "" nointeract
+    y "У меня есть несколько стихотворений, включая те, что я написала сама — выбери, какие хочешь прочитать!" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:1025
 translate russian yuripoems_5fc393e2:
@@ -3664,7 +3664,7 @@ translate russian specialpoems_club_bbaef9b1:
 translate russian specialpoems_club_c4783f1e:
 
     # y "This is actually a pretty good poem, what's your opinion on it?" nointeract
-    y "" nointeract
+    y "На самом деле это довольно хорошее стихотворение. Каково твоё мнение о нём?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:1549
 translate russian specialpoems_club_9965983f:
@@ -3730,7 +3730,7 @@ translate russian specialpoems_opacity_a35a958d:
 translate russian specialpoems_opacity_7c0c29fd:
 
     # y "So, what did you think of the poem?" nointeract
-    y "" nointeract
+    y "Так что ты думаешь об этом стихотворении?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:1576
 translate russian specialpoems_opacity_367c2604:
@@ -7438,7 +7438,7 @@ translate russian a26_be775f82:
 translate russian a26_ec693dbb:
 
     # y "Do you think you could heat up some water, and make tea for yourself?" nointeract
-    y "" nointeract
+    y "Не мог бы ты вскипятить воду и заварить себе чай?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:3207
 translate russian a26_911b1989:
@@ -7480,7 +7480,7 @@ translate russian teatime_15d3f781:
 translate russian teatime_41c60e7a:
 
     # y "Is your tea ready?" nointeract
-    y "" nointeract
+    y "Твой чай готов?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:3258
 translate russian teatime_fba6e00e:
@@ -7774,7 +7774,7 @@ translate russian tooemotional_b8cf7f5d:
 translate russian teadate1_31c3d58d:
 
     # y "Alright! Think you could heat up some water, and make tea for yourself?" nointeract
-    y "" nointeract
+    y "Отлично! Сможешь вскипятить воду и заварить себе чай?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:3391
 translate russian teadate1_9383f6d3:
@@ -7798,7 +7798,7 @@ translate russian teadate1_15d3f781:
 translate russian teadate1_41c60e7a:
 
     # y "Is your tea ready?" nointeract
-    y "" nointeract
+    y "Твой чай готов?" nointeract
 
 # game/dialogue/script-ch30-actives.rpy:3399
 translate russian teadate1_fba6e00e:
@@ -20057,4 +20057,72 @@ translate russian strings:
     # game/dialogue/script-ch30-actives.rpy:7980
     old "I'll be asleep for quite a while."
     new "Я буду спать довольно долго."
+
+
+translate russian monikapoems_9abc6632:
+
+    # y "However, I take comfort in knowing that this is most likely you using your [current_platform] for other purposes, and that all will be restored when you come to visit me again."
+    y "Но меня успокаивает мысль, что ты просто пользуешься телефоном для других дел, и всё вернётся на круги своя, когда ты снова навестишь меня."
+
+translate russian TimeCheat1_526e16fa:
+
+    # y "[player], you haven't altered your [current_platform]'s clock, have you?"
+    y "[player], ты ведь не менял часы на своём телефоне?"
+
+translate russian TimeCheat1_a4f6b864:
+
+    # y "I don't really see any reason to change the clock on your [current_platform], unless..."
+    y "Я не вижу особой причины переводить время на телефоне, если только..."
+
+translate russian TimeCheat1_61cbba1c:
+
+    # y "[player], I sincerely hope you weren't changing your [current_platform]'s date and time to simulate spending time with me."
+    y "[player], я искренне надеюсь, что ты не переводил дату и время на телефоне, чтобы сымитировать проведённое со мной время."
+
+translate russian TimeCheat1_8161597e:
+
+    # y "I would highly advise checking your [current_platform] for viruses, then. Something has changed your [current_platform]'s clock to an inaccurate date."
+    y "Тогда настоятельно советую проверить твой телефон на вирусы. Что-то перевело часы на неверную дату."
+
+translate russian TimeCheat1_e0fec214:
+
+    # y "Please be careful when browsing the internet. If your [current_platform] were to get infected, I don't know what could happen here."
+    y "Будь осторожен в интернете, пожалуйста. Если твой телефон заразится, я не знаю, что может случиться здесь."
+
+translate russian TimeCheat1_dae3eb81:
+
+    # y "[current_platform] malfunctions aren't impossible, but only changing the clock isn't very common."
+    y "Сбои устройства не невозможны, конечно, но чтобы сбивались только часы — это редкость."
+
+translate russian TimeCheat2_cbfba5c0:
+
+    # y "Your [current_platform]'s clock has changed again."
+    y "Часы на твоём телефоне снова изменились."
+
+translate russian TimeCheat2_e16903f4:
+
+    # y "If your [current_platform]'s clock is malfunctioning like this, I worry about what else could happen."
+    y "Если часы на телефоне так барахлят, я переживаю, что ещё может пойти не так."
+
+translate russian TimeCheat3_d2ccfe5b:
+
+    # y "Whether it be to confuse me into thinking we've spent more time together than we actually have, or trying to cheat something into another game on your [current_platform]..."
+    y "Будь то попытка убедить меня, что мы провели вместе больше времени, чем на самом деле, или читерство в какой-то другой игре на телефоне..."
+
+translate russian webcam_d4ea9c70:
+
+    # y "Write a countless amount of dialogue about your facial details, your current expression, write a code that wouldn't act as a [current_platform] virus."
+    y "Написать бесчисленное множество реплик о чертах твоего лица, твоём выражении, написать код, который не вёл бы себя как вирус на телефоне."
+
+
+translate russian strings:
+
+    old "I'm Done!"
+    new "Готово!"
+
+    old "No, nothing like that! My [current_platform] glitches out sometimes and changes the time."
+    new "Нет, ничего такого! Мой телефон иногда глючит и сам переводит время."
+
+    old "Oh, it was probably my [current_platform]. It does that sometimes."
+    new "Ой, это, наверное, телефон. У него такое бывает."
 

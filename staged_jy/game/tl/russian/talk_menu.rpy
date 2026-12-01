@@ -103,3 +103,7 @@ translate russian strings:
     new "Вернуть Юри"
 
 
+
+    old "Leave for a bit."
+    new "Отойти ненадолго."
+

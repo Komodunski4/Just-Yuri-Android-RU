@@ -180,3 +180,9 @@ translate russian strings:
     old "Hint: You can use the \"Skip\" button to\nfast-forward through text you've already read."
     new "Подсказка: кнопкой «Пропуск» можно\nбыстро промотать уже прочитанный текст."
 
+
+translate russian splashscreen_0fe40509:
+
+    # "Additionally, the mod allows Yuri to possibly access portions of your [current_platform] outside of the DDLC folders and Ren'Py' APPDATA."
+    "Кроме того, мод позволяет Юри при необходимости обращаться к некоторым областям вашего телефона за пределами папок игры и хранилища Ren'Py."
+

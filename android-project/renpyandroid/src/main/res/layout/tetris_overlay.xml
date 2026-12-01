@@ -10,38 +10,38 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|start"
-        android:layout_marginStart="24dp"
-        android:layout_marginBottom="24dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginBottom="16dp"
         android:orientation="horizontal">
 
         <Button
             android:id="@+id/btn_tetris_hard_drop"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+            android:layout_width="76dp"
+            android:layout_height="56dp"
             android:layout_marginEnd="8dp"
-            android:backgroundTint="#B3808080"
-            android:text="HD"
+            android:backgroundTint="#B34A2E6E"
+            android:text="СБРОС"
             android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
 
         <Button
             android:id="@+id/btn_tetris_hold"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+            android:layout_width="74dp"
+            android:layout_height="56dp"
             android:layout_marginEnd="8dp"
-            android:backgroundTint="#B3808080"
-            android:text="HOLD"
+            android:backgroundTint="#B32A183E"
+            android:text="ЗАПАС"
             android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
 
         <Button
             android:id="@+id/btn_tetris_swap"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:backgroundTint="#B3808080"
-            android:text="SWAP"
+            android:layout_width="74dp"
+            android:layout_height="56dp"
+            android:backgroundTint="#B32A183E"
+            android:text="ОБМЕН"
             android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+            android:textSize="11sp" />
     </LinearLayout>
 
     <!-- D-Pad (Bottom Right) -->
@@ -50,14 +50,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="24dp">
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="16dp">
 
         <ImageButton
             android:id="@+id/btn_tetris_rotate"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:backgroundTint="#B3808080"
+            android:layout_width="62dp"
+            android:layout_height="62dp"
+            android:backgroundTint="#B34A2E6E"
             android:src="@android:drawable/ic_menu_rotate"
             android:tint="#FFFFFF"
             android:scaleType="centerInside"
@@ -67,9 +67,9 @@
 
         <ImageButton
             android:id="@+id/btn_tetris_left"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:backgroundTint="#B3808080"
+            android:layout_width="62dp"
+            android:layout_height="62dp"
+            android:backgroundTint="#B32A183E"
             android:src="@drawable/ic_left_arrow"
             android:tint="#FFFFFF"
             android:scaleType="centerInside"
@@ -79,9 +79,9 @@
 
         <ImageButton
             android:id="@+id/btn_tetris_down"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:backgroundTint="#B3808080"
+            android:layout_width="62dp"
+            android:layout_height="62dp"
+            android:backgroundTint="#B32A183E"
             android:src="@drawable/ic_down_arrow"
             android:tint="#FFFFFF"
             android:scaleType="centerInside"
@@ -91,9 +91,9 @@
 
         <ImageButton
             android:id="@+id/btn_tetris_right"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            android:backgroundTint="#B3808080"
+            android:layout_width="62dp"
+            android:layout_height="62dp"
+            android:backgroundTint="#B32A183E"
             android:src="@drawable/ic_right_arrow"
             android:tint="#FFFFFF"
             android:scaleType="centerInside"

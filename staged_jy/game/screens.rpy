@@ -2334,15 +2334,15 @@ screen mod_list():
         vbox:
             xoffset 50
             style_prefix "about"
-            label "{size=*1.25}" + "Mod List" + "{/size}":
+            label "{size=*1.25}" + __("Mod List") + "{/size}":
                 style_prefix "slider"
             if submods.mod_count == 0:
-                text "You have no submods installed. Submods can be installed under game/submods."
+                text __("You have no submods installed. Submods can be installed under game/submods.")
             else:
                 if submods.mod_count == 1:
-                    text "You have a submod installed. You can view it below."
+                    text __("You have a submod installed. You can view it below.")
                 else :
-                    text "You have " + str(submods.mod_count) + " submods installed. You can view them below."
+                    text __("You have ") + str(submods.mod_count) + __(" submods installed. You can view them below.")
             vbox:
                 ypos 20
                 spacing 60
@@ -2355,16 +2355,16 @@ screen mod_list():
                                 xpos 10
                                 label submod.name:
                                     style_prefix "slider"
-                                text "{size=*0.7}Version: " + submod.version + "{/size}"
+                                text "{size=*0.7}" + __("Version: ") + submod.version + "{/size}"
                                 text "{size=*0.7}ID: " + submod.id + "{/size}"
                             if submod.id in ConfigAPI.mod_configurations:
-                                textbutton "{size=*0.7}" + _("Open Settings") + "{/size}" action ShowMenu("mod_settings", submod.id):
+                                textbutton "{size=*0.7}" + __("Open Settings") + "{/size}" action ShowMenu("mod_settings", submod.id):
                                     style_prefix "slider"
 
                         if submod.description:
                             text submod.description
                         if len(submod.dependencies) > 0:
-                            label "Dependencies"
+                            label __("Dependencies")
                             for dependency in submod.dependencies:
                                 text "  > " + dependency
                 null

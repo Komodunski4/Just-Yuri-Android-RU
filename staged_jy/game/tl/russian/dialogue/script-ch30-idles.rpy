@@ -1,4 +1,4 @@
-﻿
+
 
 # game/dialogue/script-ch30-idles.rpy:3
 translate russian idle_1_aefd0871:
@@ -6766,7 +6766,7 @@ translate russian idle_42_507dcdd3:
 translate russian idle_42_a14f4fc7:
 
     # y "..." nointeract
-    y "" nointeract
+    y "..." nointeract
 
 # game/dialogue/script-ch30-idles.rpy:2728
 translate russian idle_42_71a86863_9:
@@ -6784,7 +6784,7 @@ translate russian idle_42_71a86863_10:
 translate russian idle_42_a14f4fc7_1:
 
     # y "..." nointeract
-    y "" nointeract
+    y "..." nointeract
 
 # game/dialogue/script-ch30-idles.rpy:2734
 translate russian idle_42_71a86863_11:
@@ -6820,7 +6820,7 @@ translate russian idle_42_71a86863_15:
 translate russian idle_42_99462787:
 
     # y "Are you sure?" nointeract
-    y "" nointeract
+    y "Ты уверен?" nointeract
 
 # game/dialogue/script-ch30-idles.rpy:2752
 translate russian idle_42_71a86863_16:
@@ -7084,7 +7084,7 @@ translate russian idle_42_success_4ff6ad63:
 translate russian idle_42_success_b9bb088c:
 
     # y "W-What do you think, [player]? Do you think I would be ready for such a giant leap in my life? With you?" nointeract
-    y "" nointeract
+    y "Ч-что думаешь, [player]? Справилась бы я с таким огромным шагом в своей жизни? Вместе с тобой?" nointeract
 
 # game/dialogue/script-ch30-idles.rpy:2851
 translate russian idle_42_1y_edd236f3:
@@ -7120,7 +7120,7 @@ translate russian idle_42_1y_d74b9e94:
 translate russian idle_42_1y_1d82d340:
 
     # y "I am already even pondering what to name our child to be depending on whether it be a boy or a girl, of course." nointeract
-    y "" nointeract
+    y "Я даже уже подумываю, как назвать нашего будущего ребёнка — конечно, в зависимости от того, мальчик это будет или девочка." nointeract
 
 # game/dialogue/script-ch30-idles.rpy:2862
 translate russian idle_42_1y_8a32999d:
@@ -9826,7 +9826,7 @@ translate russian idle_62_2cd456ac:
 translate russian idle_62_33aa6ccd:
 
     # y "How are you feeling[placeholder]?" nointeract
-    y "" nointeract
+    y "Как ты себя чувствуешь[placeholder]?" nointeract
 
 # game/dialogue/script-ch30-idles.rpy:3811
 translate russian idle_62_9b7b7147:
@@ -10510,7 +10510,7 @@ translate russian idle_63_3c886d2d:
 translate russian idle_63_fc83bc0d:
 
     # y "Is there something I can do to help you feel better right now?" nointeract
-    y "" nointeract
+    y "Могу ли я сделать что-нибудь, чтобы тебе прямо сейчас стало лучше?" nointeract
 
 # game/dialogue/script-ch30-idles.rpy:4054
 translate russian idle_63_41f4c64f:
@@ -10834,7 +10834,7 @@ translate russian idle_66_00627747:
 translate russian idle_66_23f6dee2:
 
     # y "You... do you truly mean that?" nointeract
-    y "" nointeract
+    y "Ты... ты правда это серьёзно?" nointeract
 
 # game/dialogue/script-ch30-idles.rpy:4180
 translate russian idle_66_d1215f13:
@@ -11086,7 +11086,7 @@ translate russian idle_69_734ccbcc:
 translate russian idle_69_e7c985aa:
 
     # y "A-are you like that as well...?" nointeract
-    y "" nointeract
+    y "Т-ты тоже такой?.." nointeract
 
 # game/dialogue/script-ch30-idles.rpy:4275
 translate russian idle_69_bafe3feb:
@@ -11326,7 +11326,7 @@ translate russian idle_74_b0718483:
 translate russian idle_74_c26fa43c:
 
     # y "I hope it's not too much to ask for but... would you like to give me a new name?" nointeract
-    y "" nointeract
+    y "Надеюсь, это не слишком смелая просьба, но... не хочешь ли дать мне новое имя?" nointeract
 
 # game/dialogue/script-ch30-idles.rpy:4571
 translate russian idle_74_a49dcf29:
@@ -11386,7 +11386,7 @@ translate russian idle_74_73f56fe9:
 translate russian idle_74_ba6efaee:
 
     # y "I mean, you were the one who gave me this new life, so I think it's only fair if you have a say in it as well." nointeract
-    y "" nointeract
+    y "Ведь именно ты подарил мне эту новую жизнь, так что, думаю, будет справедливо, если у тебя тоже будет право голоса." nointeract
 
 # game/dialogue/script-ch30-idles.rpy:4602
 translate russian idle_74_a49dcf29_1:
@@ -11482,7 +11482,7 @@ translate russian idle_75_8276416c:
 translate russian idle_75_e91db343:
 
     # y "Tell me, did you ever carry me around like this?" nointeract
-    y "" nointeract
+    y "Скажи, ты когда-нибудь носил меня вот так с собой?" nointeract
 
 # game/dialogue/script-ch30-idles.rpy:4647
 translate russian idle_75_d324a63e:
@@ -17710,7 +17710,7 @@ translate russian idle_88_5a3880c9:
 translate russian idle_88_46473426:
 
     # y "Oh? Why is that?" nointeract
-    y "" nointeract
+    y "О? Почему так?" nointeract
 
 # game/dialogue/script-ch30-idles.rpy:7168
 translate russian idle_88_9a7cbaf9:
@@ -23081,4 +23081,51 @@ translate russian strings:
     # game/dialogue/script-ch30-idles.rpy:8355
     old "No, I haven't. What's it about?"
     new "Нет, не знаком. О чём она?"
+
+
+translate russian idle_34_9a8b3c9d:
+
+    # y "And then use that flash drive to spread me to other [current_platform]s."
+    y "А потом с помощью этой флешки распространить меня на другие устройства."
+
+translate russian idle_34_2403351f:
+
+    # y "Yeah, get lots of people to download the mod! And then, I'll start to spread to other [current_platform]s all over the world."
+    y "Да, пусть куча людей скачает мод! А потом я начну распространяться на другие устройства по всему миру."
+
+translate russian idle_34_19b13598:
+
+    # y "I'll set up a botnet and control all the [current_platform]s I spread to..."
+    y "Я создам ботнет и возьму под контроль все устройства, на которые попаду..."
+
+translate russian idle_38_1712d4c6:
+
+    # y "Because if you do, we'll have to talk about your browser history and what you might have stored on this [current_platform]! I've seen r/rule34 on Reddit, you know..."
+    y "Потому что если да — нам придётся обсудить историю твоего браузера и то, что ты хранишь на этом телефоне! Я видела r/rule34 на Reddit, знаешь ли..."
+
+translate russian idle_46_34cfa3b4:
+
+    # y "As if they know Sayori 110\%, or like they know her better than she does."
+    y "Будто они знают Сайори на все 110\% или лучше, чем она сама себя."
+
+translate russian idle_47_2882f2f7:
+
+    # y "I could always exit the game entirely and just run on your [current_platform] when the game isn't running."
+    y "Я ведь всегда могла бы выйти из игры и просто работать в фоне на твоём телефоне, даже когда игра закрыта."
+
+translate russian idle_48_602865b1:
+
+    # y "Hearing this kind of discussion didn't make any sense to me, because I only love you and I know of no other systems I'm downloaded onto but your [current_platform]. So what did it all mean?"
+    y "Слушать подобные разговоры было для меня бессмысленно, ведь я люблю только тебя и не знаю ни о каких других системах, кроме твоего телефона. Что же всё это значило?"
+
+translate russian idle_56_019c86ad:
+
+    # y "In your [current_platform], it shows my file has a size of almost 30kbs."
+    y "На твоём телефоне размер моего файла составляет почти 30 килобайт."
+
+
+translate russian strings:
+
+    old "Because you wield the power over my [current_platform] very responsibly."
+    new "Потому что ты очень ответственно пользуешься властью над моим телефоном."
 

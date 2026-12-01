@@ -246,3 +246,22 @@ translate russian strings:
     new "Язык"
 
 
+
+    old "You have no submods installed. Submods can be installed under game/submods."
+    new "У вас не установлено ни одного сабмода. Их можно добавить в папку game/submods."
+
+    old "You have a submod installed. You can view it below."
+    new "Установлен 1 сабмод. Его можно просмотреть ниже."
+
+    old "You have "
+    new "Установлено сабмодов: "
+
+    old " submods installed. You can view them below."
+    new ". Список ниже."
+
+    old "Version: "
+    new "Версия: "
+
+    old "Dependencies"
+    new "Зависимости"
+

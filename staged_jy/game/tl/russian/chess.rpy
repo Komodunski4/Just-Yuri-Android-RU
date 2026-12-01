@@ -4,7 +4,7 @@
 translate russian chess_d4e85c6e:
 
     # y "Oh, so you'd like to play some chess, hm?" nointeract
-    y "" nointeract
+    y "О, так ты хочешь сыграть в шахматы, хм?" nointeract
 
 # game/chess.rpy:13
 translate russian chess_460e8114:
@@ -34,7 +34,7 @@ translate russian chess_e472e3dd:
 translate russian chess_2fc3b5ce:
 
     # y "You... want to play Chess...?" nointeract
-    y "" nointeract
+    y "Ты... хочешь сыграть в шахматы?.." nointeract
 
 # game/chess.rpy:24
 translate russian chess_4af5053a:
@@ -82,7 +82,7 @@ translate russian chess_8f422a2b:
 translate russian chess_8f95fed8:
 
     # y "Y-you want to play chess, yes?" nointeract
-    y "" nointeract
+    y "Т-ты хочешь сыграть в шахматы, да?" nointeract
 
 # game/chess.rpy:38
 translate russian chess_da554607:
@@ -130,7 +130,7 @@ translate russian chess_3b3aae3c:
 translate russian chess_5a6e12e4:
 
     # y "You want to play chess, hm?" nointeract
-    y "" nointeract
+    y "Хочешь сыграть в шахматы, хм?" nointeract
 
 # game/chess.rpy:52
 translate russian chess_c48be35b:
@@ -238,7 +238,7 @@ translate russian chess_e6d78206:
 translate russian chess_87e0cb84:
 
     # y "What color would you like to be?" nointeract
-    y "" nointeract
+    y "Каким цветом хочешь играть?" nointeract
 
 # game/chess.rpy:96
 translate russian chess_09fe62da:

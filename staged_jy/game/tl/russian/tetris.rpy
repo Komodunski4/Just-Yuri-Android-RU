@@ -1,10 +1,10 @@
-﻿
+
 
 # game/tetris.rpy:16
 translate russian tetris_8a53d27f:
 
     # y "Oh, so you'd like to play some Tetris, hm?" nointeract
-    y "" nointeract
+    y "О, так ты хочешь сыграть в тетрис, хм?" nointeract
 
 # game/tetris.rpy:18
 translate russian tetris_460e8114:
@@ -34,7 +34,7 @@ translate russian tetris_e472e3dd:
 translate russian tetris_54227027:
 
     # y "You... want to play Tetris...?" nointeract
-    y "" nointeract
+    y "Ты... хочешь сыграть в тетрис?.." nointeract
 
 # game/tetris.rpy:29
 translate russian tetris_4af5053a:
@@ -82,7 +82,7 @@ translate russian tetris_8f422a2b:
 translate russian tetris_0f5a488d:
 
     # y "Y-you want to play Tetris, yes?" nointeract
-    y "" nointeract
+    y "Т-ты хочешь сыграть в тетрис, да?" nointeract
 
 # game/tetris.rpy:43
 translate russian tetris_da554607:
@@ -130,7 +130,7 @@ translate russian tetris_3b3aae3c:
 translate russian tetris_4d7d3148:
 
     # y "You want to play Tetris, hm?" nointeract
-    y "" nointeract
+    y "Хочешь сыграть в тетрис, хм?" nointeract
 
 # game/tetris.rpy:57
 translate russian tetris_c48be35b:
@@ -802,7 +802,7 @@ translate russian custom_tetris_failure_03027af4:
 translate russian custom_tetris_checkpoint_2390d2a1:
 
     # y "Do you have everything done?" nointeract
-    y "" nointeract
+    y "Ты уже всё подготовил?" nointeract
 
 # game/tetris.rpy:439
 translate russian custom_tetris_checkpoint_138eba0a:
@@ -1762,7 +1762,7 @@ translate russian tetris_rules_caf83716:
 translate russian tetris_rules_b0420706:
 
     # y "Would you like some Tetris music while we play?" nointeract
-    y "" nointeract
+    y "Хочешь включить музыку для тетриса на время игры?" nointeract
 
 # game/tetris.rpy:927
 translate russian tetris_rules_e1b4db28:
@@ -1846,13 +1846,13 @@ translate russian tetris_over_59c9dcff:
 translate russian tetris_over_f1f1e376:
 
     # y "So [player], do you want to try again? Us together one more time?" nointeract
-    y "" nointeract
+    y "Ну как, [player], хочешь сыграть ещё раз? Вдвоём ещё разок?" nointeract
 
 # game/tetris.rpy:979
 translate russian tetris_over_0f53e203:
 
     # y "Would you like the same music as our last game?" nointeract
-    y "" nointeract
+    y "Оставить ту же музыку, что была в прошлой партии?" nointeract
 
 # game/tetris.rpy:1000
 translate russian tetris_over_7d937098:
@@ -1882,7 +1882,7 @@ translate russian tetris_over_d229546b:
 translate russian tetris_over_991566b9:
 
     # y "Anyways.. W-would you like to play this again with me [player]...?" nointeract
-    y "" nointeract
+    y "В общем... Х-хочешь сыграть со мной ещё раз, [player]?.." nointeract
 
 # game/tetris.rpy:1018
 translate russian tetris_over_7d937098_1:
@@ -1936,7 +1936,7 @@ translate russian tetris_over_60b4c43d:
 translate russian tetris_over_456ab97f:
 
     # y "I hope you had a bit of fun too? If you wish we could try another round. Are you up for a rematch?" nointeract
-    y "" nointeract
+    y "Надеюсь, тебе тоже было весело? Если хочешь, можем попробовать ещё разок. Готов к реваншу?" nointeract
 
 # game/tetris.rpy:1042
 translate russian tetris_over_7d937098_2:
@@ -1978,7 +1978,7 @@ translate russian tetris_over_5d219a0a:
 translate russian tetris_over_81e15e51:
 
     # y "Oh but I almost forgot, would you like to play another round with me?" nointeract
-    y "" nointeract
+    y "Ох, чуть не забыла — хочешь сыграть со мной ещё раз?" nointeract
 
 # game/tetris.rpy:1061
 translate russian tetris_over_7d937098_3:
@@ -2014,7 +2014,7 @@ translate russian tetris_over_45b8cb60:
 translate russian tetris_over_7f39c68a:
 
     # extend "Would you like to play another round?" nointeract
-    extend "" nointeract
+    extend " Хочешь сыграть ещё разок?" nointeract
 
 # game/tetris.rpy:1083
 translate russian tetris_over_26e850e6:
@@ -2375,4 +2375,49 @@ translate russian strings:
     # game/tetris.rpy:451
     old "Your choice, [persistent.yuri_nickname]"
     new "Выбор за тобой, [persistent.yuri_nickname]"
+
+
+translate russian tetris_over_c8a3f086:
+
+    # y "[player], We cleared  our highest Score!"
+    y "[player], мы побили наш рекорд!"
+
+
+translate russian strings:
+
+    old "Exit"
+    new "Выйти"
+
+    old "Lines - %(s)d "
+    new "Линии: %(s)d "
+
+    old "Level - %(s)d "
+    new "Уровень: %(s)d "
+
+    old "Next:"
+    new "След.:"
+
+    old "Hold:"
+    new "Запас:"
+
+    old "Line to Victory - %(s)d "
+    new "Линий до победы: %(s)d "
+
+    old "Score - %(s)d "
+    new "Счёт: %(s)d "
+
+    old "Best Score - %(s)d "
+    new "Рекорд: %(s)d "
+
+    old "Next player:"
+    new "След. игрок:"
+
+    old "Next Yuri:"
+    new "След. Юри:"
+
+    old "contest"
+    new "состязании"
+
+    old "thrill"
+    new "азарте"
 

@@ -1,4 +1,4 @@
-﻿
+
 
 translate russian strings:
 
@@ -45,4 +45,28 @@ translate russian strings:
     # game/chess_displayable.rpy:198
     old "Select promotion piece type"
     new "Выберите фигуру для превращения"
+
+    old "Yuri is thinking..."
+    new "Юри думает..."
+
+    old "Please select a piece type to promote to"
+    new "Выберите фигуру для превращения пешки"
+
+    old "Checkmate! The winner is %s"
+    new "Мат! Победитель: %s"
+
+    old "Threefold repetition rule: "
+    new "Троекратное повторение: "
+
+    old "Fifty moves rule: "
+    new "Правило 50 ходов: "
+
+    old "Would you like to claim draw?"
+    new "Засчитать ничью?"
+
+    old "Please wait for Yuri to move"
+    new "Дождитесь хода Юри"
+
+    old "Nothing to undo yet"
+    new "Пока нечего отменять"
 
